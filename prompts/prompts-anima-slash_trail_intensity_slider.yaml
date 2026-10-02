@@ -7,6 +7,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult martial artist, solo, fully clothed, nonsexual, wide shot, three-quarter view, nonviolent training pose, wooden practice blade, dojo background
   positive: anime illustration, adult martial artist, solo, fully clothed, nonsexual, wide shot, three-quarter view, nonviolent training pose, wooden practice blade, dojo background, bright slash trail, long energy slash, strong glowing arc, dramatic trailing light
   unconditional: anime illustration, adult martial artist, solo, fully clothed, nonsexual, wide shot, three-quarter view, nonviolent training pose, wooden practice blade, dojo background, faint slash trail, short energy slash, soft glowing arc, subtle trailing light
@@ -16,6 +17,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, nonviolent action pose, glowing practice staff, training arena background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, nonviolent action pose, glowing practice staff, training arena background, bright slash trail, long energy slash, strong glowing arc, dramatic trailing light
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, nonviolent action pose, glowing practice staff, training arena background, faint slash trail, short energy slash, soft glowing arc, subtle trailing light
@@ -25,6 +27,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult performer, solo, fully clothed, nonsexual, wide shot, three-quarter view, choreographed action pose, ribbon-like practice prop, stage background
   positive: anime illustration, adult performer, solo, fully clothed, nonsexual, wide shot, three-quarter view, choreographed action pose, ribbon-like practice prop, stage background, bright slash trail, long energy slash, strong glowing arc, dramatic trailing light
   unconditional: anime illustration, adult performer, solo, fully clothed, nonsexual, wide shot, three-quarter view, choreographed action pose, ribbon-like practice prop, stage background, faint slash trail, short energy slash, soft glowing arc, subtle trailing light
@@ -34,6 +37,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, nonviolent practice swing, wooden practice blade, stone courtyard background
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, nonviolent practice swing, wooden practice blade, stone courtyard background, bright slash trail, long energy slash, strong glowing arc, dramatic trailing light
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, nonviolent practice swing, wooden practice blade, stone courtyard background, faint slash trail, short energy slash, soft glowing arc, subtle trailing light
@@ -43,6 +47,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, nonviolent training pose, practice staff, forest clearing background
   positive: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, nonviolent training pose, practice staff, forest clearing background, bright slash trail, long energy slash, strong glowing arc, dramatic trailing light
   unconditional: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, nonviolent training pose, practice staff, forest clearing background, faint slash trail, short energy slash, soft glowing arc, subtle trailing light
@@ -52,6 +57,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult knight, solo, fully clothed, nonsexual, full body, front view, nonviolent training stance, wooden practice blade, simple arena background
   positive: anime illustration, adult knight, solo, fully clothed, nonsexual, full body, front view, nonviolent training stance, wooden practice blade, simple arena background, bright slash trail, long energy slash, strong glowing arc, dramatic trailing light
   unconditional: anime illustration, adult knight, solo, fully clothed, nonsexual, full body, front view, nonviolent training stance, wooden practice blade, simple arena background, faint slash trail, short energy slash, soft glowing arc, subtle trailing light
@@ -61,6 +67,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult dancer, solo, fully clothed, nonsexual, wide shot, three-quarter view, choreographed action pose, ribbon-like practice prop, plain background
   positive: anime illustration, adult dancer, solo, fully clothed, nonsexual, wide shot, three-quarter view, choreographed action pose, ribbon-like practice prop, plain background, bright slash trail, long energy slash, strong glowing arc, dramatic trailing light
   unconditional: anime illustration, adult dancer, solo, fully clothed, nonsexual, wide shot, three-quarter view, choreographed action pose, ribbon-like practice prop, plain background, faint slash trail, short energy slash, soft glowing arc, subtle trailing light
@@ -70,3 +77,4 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0

@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, long hair, simple dark blouse and skirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, long hair, simple dark blouse and skirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, ornate outfit decoration, detailed trim, decorative embroidery, patterned fabric panels"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, long hair, simple dark blouse and skirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, plain outfit decoration, simple design, minimal trim, clean unpatterned fabric"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, short hair, simple dark jacket and shirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, short hair, simple dark jacket and shirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, ornate outfit decoration, detailed trim, decorative embroidery, patterned fabric panels"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, short hair, simple dark jacket and shirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, plain outfit decoration, simple design, minimal trim, clean unpatterned fabric"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, simple dark cardigan over dress, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, simple dark cardigan over dress, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, ornate outfit decoration, detailed trim, decorative embroidery, patterned fabric panels"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, simple dark cardigan over dress, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, plain outfit decoration, simple design, minimal trim, clean unpatterned fabric"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, front view, dark brown hair, long hair, simple dark coat over dress, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, front view, dark brown hair, long hair, simple dark coat over dress, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, ornate outfit decoration, detailed trim, decorative embroidery, patterned fabric panels"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, front view, dark brown hair, long hair, simple dark coat over dress, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, plain outfit decoration, simple design, minimal trim, clean unpatterned fabric"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, short hair, simple dark vest over shirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, short hair, simple dark vest over shirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, ornate outfit decoration, detailed trim, decorative embroidery, patterned fabric panels"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, short hair, simple dark vest over shirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, plain outfit decoration, simple design, minimal trim, clean unpatterned fabric"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple dark sweater and skirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple dark sweater and skirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, ornate outfit decoration, detailed trim, decorative embroidery, patterned fabric panels"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple dark sweater and skirt, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, plain outfit decoration, simple design, minimal trim, clean unpatterned fabric"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark robe-style outfit, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark robe-style outfit, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, ornate outfit decoration, detailed trim, decorative embroidery, patterned fabric panels"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark robe-style outfit, base outfit unchanged, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, plain outfit decoration, simple design, minimal trim, clean unpatterned fabric"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

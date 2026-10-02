@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, brown hair, long hair, knit top, simple skirt, neutral expression, detailed room background, floor visible, furniture and wall details visible, surrounding environment visible"
   positive: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, brown hair, long hair, knit top, simple skirt, neutral expression, detailed room background, floor visible, furniture and wall details visible, surrounding environment visible, chibi style, super deformed proportions, oversized head, compact body, short limbs, simplified cute facial features"
   unconditional: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, brown hair, long hair, knit top, simple skirt, neutral expression, detailed room background, floor visible, furniture and wall details visible, surrounding environment visible, normal anime proportions, regular head-to-body ratio, natural limb length, standard detailed facial proportions"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, blonde hair, short hair, collared shirt, plain pants, neutral expression, detailed studio room background, floor visible, props and wall details visible, surrounding environment visible"
   positive: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, blonde hair, short hair, collared shirt, plain pants, neutral expression, detailed studio room background, floor visible, props and wall details visible, surrounding environment visible, chibi style, super deformed proportions, oversized head, compact body, short limbs, simplified cute facial features"
   unconditional: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, blonde hair, short hair, collared shirt, plain pants, neutral expression, detailed studio room background, floor visible, props and wall details visible, surrounding environment visible, normal anime proportions, regular head-to-body ratio, natural limb length, standard detailed facial proportions"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, silver hair, medium hair, tailored jacket over shirt, neutral expression, detailed indoor background, floor visible, furniture and wall details visible, surrounding environment visible"
   positive: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, silver hair, medium hair, tailored jacket over shirt, neutral expression, detailed indoor background, floor visible, furniture and wall details visible, surrounding environment visible, chibi style, super deformed proportions, oversized head, compact body, short limbs, simplified cute facial features"
   unconditional: "masterpiece, best quality, score_9, score_8, anime illustration, 1girl, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, silver hair, medium hair, tailored jacket over shirt, neutral expression, detailed indoor background, floor visible, furniture and wall details visible, surrounding environment visible, normal anime proportions, regular head-to-body ratio, natural limb length, standard detailed facial proportions"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, black hair, short hair, casual jacket, straight pants, neutral expression, detailed indoor cafe background, floor visible, table and wall details visible, surrounding environment visible"
   positive: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, black hair, short hair, casual jacket, straight pants, neutral expression, detailed indoor cafe background, floor visible, table and wall details visible, surrounding environment visible, chibi style, super deformed proportions, oversized head, compact body, short limbs, simplified cute facial features"
   unconditional: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, black hair, short hair, casual jacket, straight pants, neutral expression, detailed indoor cafe background, floor visible, table and wall details visible, surrounding environment visible, normal anime proportions, regular head-to-body ratio, natural limb length, standard detailed facial proportions"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, brown hair, medium hair, button-up shirt, plain pants, neutral expression, detailed room background, floor visible, furniture and wall details visible, surrounding environment visible"
   positive: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, brown hair, medium hair, button-up shirt, plain pants, neutral expression, detailed room background, floor visible, furniture and wall details visible, surrounding environment visible, chibi style, super deformed proportions, oversized head, compact body, short limbs, simplified cute facial features"
   unconditional: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, brown hair, medium hair, button-up shirt, plain pants, neutral expression, detailed room background, floor visible, furniture and wall details visible, surrounding environment visible, normal anime proportions, regular head-to-body ratio, natural limb length, standard detailed facial proportions"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, red hair, short hair, turtleneck sweater, slacks, neutral expression, detailed studio room background, floor visible, props and wall details visible, surrounding environment visible"
   positive: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, red hair, short hair, turtleneck sweater, slacks, neutral expression, detailed studio room background, floor visible, props and wall details visible, surrounding environment visible, chibi style, super deformed proportions, oversized head, compact body, short limbs, simplified cute facial features"
   unconditional: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, front view, red hair, short hair, turtleneck sweater, slacks, neutral expression, detailed studio room background, floor visible, props and wall details visible, surrounding environment visible, normal anime proportions, regular head-to-body ratio, natural limb length, standard detailed facial proportions"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, blonde hair, medium hair, long sleeve knit top, neutral expression, detailed indoor background, floor visible, furniture and wall details visible, surrounding environment visible"
   positive: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, blonde hair, medium hair, long sleeve knit top, neutral expression, detailed indoor background, floor visible, furniture and wall details visible, surrounding environment visible, chibi style, super deformed proportions, oversized head, compact body, short limbs, simplified cute facial features"
   unconditional: "masterpiece, best quality, score_9, score_8, anime illustration, 1boy, fully clothed, solo, uncropped full body, head-to-toe visible, centered character, three-quarter view, blonde hair, medium hair, long sleeve knit top, neutral expression, detailed indoor background, floor visible, furniture and wall details visible, surrounding environment visible, normal anime proportions, regular head-to-body ratio, natural limb length, standard detailed facial proportions"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

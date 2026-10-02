@@ -132,6 +132,15 @@ def _training_inputs(
         io.Boolean.Input("vary_seed", default=True),
         io.Boolean.Input("allow_unsafe_age_terms", default=False),
         io.String.Input("output_lora_prefix", default=output_lora_prefix, tooltip="Output prefix under the ComfyUI output directory."),
+        io.Float.Input(
+            "anchor_strength",
+            default=1.0,
+            min=0.0,
+            max=100.0,
+            step=0.01,
+            optional=True,
+            tooltip="Global multiplier for prompt YAML anchor_weight. 0 disables anchor conditioning and preservation loss; prompts without anchors are unchanged.",
+        ),
     ]
 
 
@@ -208,6 +217,7 @@ class AnimaSliderTrainLoraNode(io.ComfyNode):
         optimizer_type="adamw",
         optimizer_eps=1e-8,
         optimizer_low_vram=False,
+        anchor_strength=1.0,
     ) -> io.NodeOutput:
         with training_debug.debug_session() as session:
             try:
@@ -229,6 +239,7 @@ class AnimaSliderTrainLoraNode(io.ComfyNode):
                 )
 
                 del vae
+                anchor_strength = training.validate_anchor_strength(anchor_strength)
                 if optimizer_type == "qpola" and not output_lora_prefix.strip():
                     raise ValueError("output_lora_prefix must not be empty for QPOLA training")
                 prompt_path = _resolve_prompt_path(prompt_yaml, custom_prompt_yaml_path)
@@ -238,7 +249,7 @@ class AnimaSliderTrainLoraNode(io.ComfyNode):
                     raise ValueError("\n".join(errors))
 
                 with torch.inference_mode(False), torch.no_grad():
-                    records = conditioning.encode_prompt_conditions(clip, prompts)
+                    records = conditioning.encode_prompt_conditions(clip, prompts, anchor_strength=anchor_strength)
                 train_indices = training.parse_indices(prompt_indices, 0)
                 eval_indices = training.parse_indices(eval_prompt_indices, train_indices[0]) if eval_prompt_indices.strip() else train_indices
                 parsed_eval_steps = training.parse_indices(eval_step_indices, 0) if eval_step_indices.strip() else None
@@ -281,6 +292,7 @@ class AnimaSliderTrainLoraNode(io.ComfyNode):
                     optimizer_type=optimizer_type,
                     optimizer_eps=optimizer_eps,
                     optimizer_low_vram=optimizer_low_vram,
+                    anchor_strength=anchor_strength,
                 )
 
                 from comfy.utils import ProgressBar  # type: ignore

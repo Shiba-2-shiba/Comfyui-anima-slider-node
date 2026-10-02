@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, angry expression, intense glare, furrowed eyebrows, narrowed eyes, tense mouth"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, calm expression, relaxed eyes, relaxed eyebrows, relaxed mouth, composed face"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, dark brown hair, short hair, hair tucked behind ears, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, dark brown hair, short hair, hair tucked behind ears, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, angry expression, intense glare, furrowed eyebrows, narrowed eyes, tense mouth"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, dark brown hair, short hair, hair tucked behind ears, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, calm expression, relaxed eyes, relaxed eyebrows, relaxed mouth, composed face"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, hair away from face, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, hair away from face, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, angry expression, intense glare, furrowed eyebrows, narrowed eyes, tense mouth"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, hair away from face, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, calm expression, relaxed eyes, relaxed eyebrows, relaxed mouth, composed face"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, simple modest dark cardigan and blouse, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, simple modest dark cardigan and blouse, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, angry expression, intense glare, furrowed eyebrows, narrowed eyes, tense mouth"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, simple modest dark cardigan and blouse, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, calm expression, relaxed eyes, relaxed eyebrows, relaxed mouth, composed face"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, three-quarter view, dark brown hair, short hair, side-parted hair, simple modest dark top, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, three-quarter view, dark brown hair, short hair, side-parted hair, simple modest dark top, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, angry expression, intense glare, furrowed eyebrows, narrowed eyes, tense mouth"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, three-quarter view, dark brown hair, short hair, side-parted hair, simple modest dark top, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, calm expression, relaxed eyes, relaxed eyebrows, relaxed mouth, composed face"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, dark brown hair, long hair, hair away from face, simple modest dark coat, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, dark brown hair, long hair, hair away from face, simple modest dark coat, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, angry expression, intense glare, furrowed eyebrows, narrowed eyes, tense mouth"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, dark brown hair, long hair, hair away from face, simple modest dark coat, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, calm expression, relaxed eyes, relaxed eyebrows, relaxed mouth, composed face"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, hair tucked behind ears, simple modest dark vest over shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, hair tucked behind ears, simple modest dark vest over shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, angry expression, intense glare, furrowed eyebrows, narrowed eyes, tense mouth"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, hair tucked behind ears, simple modest dark vest over shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face clearly visible, facial expression only, looking at viewer, calm expression, relaxed eyes, relaxed eyebrows, relaxed mouth, composed face"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

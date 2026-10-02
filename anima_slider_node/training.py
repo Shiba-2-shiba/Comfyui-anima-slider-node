@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from collections import Counter
 from contextlib import contextmanager, nullcontext
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import logging
 import math
+from numbers import Real
 import time
 from types import MethodType
 from typing import Any
@@ -64,6 +65,38 @@ class TrainRequest:
     gradient_checkpointing: bool = True
     skip_initial_eval: bool = False
     skip_final_eval: bool = False
+    anchor_strength: float = 1.0
+
+
+def validate_anchor_strength(value: float) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise ValueError("anchor_strength must be a finite non-negative number")
+    try:
+        value = float(value)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("anchor_strength must be a finite non-negative number") from exc
+    if not math.isfinite(value) or value < 0:
+        raise ValueError("anchor_strength must be a finite non-negative number")
+    return value
+
+
+def effective_anchor_weight(record, anchor_strength: float) -> float:
+    strength = validate_anchor_strength(anchor_strength)
+    weight = getattr(record, "anchor_weight", 0.0)
+    if isinstance(weight, bool) or not isinstance(weight, Real):
+        raise ValueError("anchor_weight must be a finite non-negative number")
+    try:
+        weight = float(weight)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("anchor_weight must be a finite non-negative number") from exc
+    if not math.isfinite(weight) or weight < 0:
+        raise ValueError("anchor_weight must be a finite non-negative number")
+    effective = strength * weight
+    if not math.isfinite(effective):
+        raise ValueError("anchor_strength * anchor_weight must be finite")
+    if effective > 0 and "anchor" not in record.conds:
+        raise ValueError("Positive effective anchor weight requires an encoded anchor condition")
+    return effective
 
 
 def freeze_parameters(model: torch.nn.Module):
@@ -579,6 +612,7 @@ def branch_loss_for_teacher(
     loss_weight: torch.Tensor,
     train: bool,
     lora_multiplier: float,
+    backward_scale: float | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     context = torch.enable_grad() if train else torch.no_grad()
     inference_context = torch.inference_mode(False) if train else nullcontext()
@@ -586,8 +620,19 @@ def branch_loss_for_teacher(
         model_pred = forward_role(patcher, latent, sigma, target_cond)
         raw_loss = F.mse_loss(model_pred.float(), teacher.float())
         loss = raw_loss * loss_weight.to(device=raw_loss.device)
-    if train:
-        ensure_trainable_loss(loss, patcher.model, raw_loss=raw_loss, model_pred=model_pred)
+        if train:
+            ensure_trainable_loss(loss, patcher.model, raw_loss=raw_loss, model_pred=model_pred)
+        if backward_scale is not None:
+            if not train:
+                raise ValueError("backward_scale requires train=True")
+            scaled = loss * backward_scale
+            if not bool(torch.isfinite(scaled.detach()).all().item()):
+                raise RuntimeError("Training loss is not finite before backward")
+            # Checkpoint recomputation MUST see the same enabled state and sign.
+            # Finish this graph before constructing the next student's graph.
+            with training_debug.debug_phase("backward"):
+                scaled.backward()
+            return loss.detach(), raw_loss.detach(), model_pred.detach()
     return loss, raw_loss, model_pred
 
 
@@ -734,6 +779,79 @@ def build_flow_loss_info(
     }
 
 
+def anchored_losses_for_record(
+    patcher, record, latent, sigma, teacher_parts, loss_weight, *, train,
+    direction_loss, eta, combined_guidance_scale, teacher_norm_reference,
+    effective_weight, step_index, sigmas,
+):
+    """Add preservation MSE; active training performs sequential signed backward.
+
+    Returns detached losses after backward in training, and no-grad values in
+    evaluation. The caller must not backward a second time.
+    """
+    if direction_loss == "enhance_only":
+        branches = [(1.0, record.action)]
+    elif direction_loss == "bidirectional":
+        branches = [(1.0, "enhance"), (-1.0, "erase")]
+    else:
+        raise ValueError(f"Unsupported direction_loss: {direction_loss!r}")
+    count = len(branches)
+    with torch.no_grad(), lora_network.lora_enabled(patcher.model, False):
+        anchor_teacher = forward_role(patcher, latent, sigma, record.conds["anchor"]).detach()
+    slider_total = latent.new_zeros((), dtype=torch.float32)
+    anchor_total = latent.new_zeros((), dtype=torch.float32)
+    raw_slider_total = 0.0
+    info = {}
+    for index, (sign, action) in enumerate(branches):
+        teacher = teacher_from_parts(
+            teacher_parts, eta=eta, action=action,
+            guidance_scale=combined_guidance_scale, norm_reference=teacher_norm_reference,
+        ).detach()
+        with training_debug.debug_phase("student_enhance" if sign > 0 else "student_erase"):
+            loss, raw_loss, prediction = branch_loss_for_teacher(
+                patcher, latent, sigma, record.conds["target"], teacher, loss_weight,
+                train=train, lora_multiplier=sign,
+                backward_scale=1.0 / count if train else None,
+            )
+        slider_total = slider_total + loss / count
+        raw_slider_total += float(raw_loss.detach().cpu().item()) / count
+        if index == 0:
+            info.update(build_flow_loss_info(step_index, sigmas, loss_weight, raw_loss, prediction, teacher_parts, teacher))
+        label = "enhance" if sign > 0 else "erase"
+        info[f"{label}_raw_loss"] = float(raw_loss.detach().cpu().item())
+        info[f"{label}_model_pred_norm"] = tensor_norm(prediction)
+        # The existing sigma weighting remains on the slider only; preservation
+        # is a separate plain MSE (same denoised-output space as slider training).
+        del loss, raw_loss, prediction, teacher
+        with training_debug.debug_phase("student_anchor"):
+            _, preservation, prediction = branch_loss_for_teacher(
+                patcher, latent, sigma, record.conds["anchor"], anchor_teacher,
+                latent.new_tensor(effective_weight, dtype=torch.float32),
+                train=train, lora_multiplier=sign,
+                backward_scale=1.0 / count if train else None,
+            )
+        anchor_total = anchor_total + preservation / count
+        del preservation, prediction
+    weighted = anchor_total * effective_weight
+    total = slider_total + weighted
+    info.update({
+        "raw_loss": raw_slider_total,
+        "anchor_active": True,
+        "effective_anchor_weight": effective_weight,
+        "slider_loss": float(slider_total.detach().cpu().item()),
+        "anchor_loss": float(anchor_total.detach().cpu().item()),
+        "weighted_anchor_loss": float(weighted.detach().cpu().item()),
+        "total_loss": float(total.detach().cpu().item()),
+        "student_directions": [sign for sign, _ in branches],
+        "anchor_teacher_evaluations": 1,
+        "slider_backward_passes": count if train else 0,
+        "anchor_backward_passes": count if train else 0,
+        "backward_performed": bool(train),
+        "direction_loss": direction_loss,
+    })
+    return total, info
+
+
 def flow_loss_for_record(
     patcher,
     record,
@@ -748,7 +866,9 @@ def flow_loss_for_record(
     direction_loss: str = "enhance_only",
     teacher_guidance_scale: float = 1.0,
     teacher_norm_reference: str = "positive",
+    anchor_strength: float = 1.0,
 ) -> tuple[torch.Tensor, dict]:
+    effective_weight = effective_anchor_weight(record, anchor_strength)
     total_started_at = time.perf_counter()
     timings = {}
     device = patcher.load_device
@@ -779,6 +899,24 @@ def flow_loss_for_record(
         raise ValueError("prompt guidance_scale must be non-negative")
     combined_guidance_scale = teacher_guidance_scale * prompt_guidance_scale
     effective_eta = eta * combined_guidance_scale
+
+    if effective_weight > 0:
+        started_at = time.perf_counter()
+        loss, info = anchored_losses_for_record(
+            patcher, record, latent, sigma, teacher_parts, loss_weight,
+            train=train, direction_loss=direction_loss, eta=eta,
+            combined_guidance_scale=combined_guidance_scale,
+            teacher_norm_reference=teacher_norm_reference,
+            effective_weight=effective_weight, step_index=step_index, sigmas=sigmas,
+        )
+        timings["lora_forward_backward" if train else "lora_forward_loss"] = time.perf_counter() - started_at
+        timings["total_forward"] = time.perf_counter() - total_started_at
+        info.update({"prompt_guidance_scale": prompt_guidance_scale,
+                     "teacher_guidance_scale": teacher_guidance_scale,
+                     "effective_eta": effective_eta,
+                     "teacher_norm_reference": teacher_norm_reference,
+                     "phase_timings": {key: round(value, 3) for key, value in timings.items()}})
+        return loss, info
 
     if direction_loss == "enhance_only":
         teacher = teacher_from_parts(
@@ -863,6 +1001,7 @@ def evaluate_records(
     direction_loss: str = "enhance_only",
     teacher_guidance_scale: float = 1.0,
     teacher_norm_reference: str = "positive",
+    anchor_strength: float = 1.0,
 ):
     losses = []
     details = []
@@ -882,6 +1021,7 @@ def evaluate_records(
                 direction_loss=direction_loss,
                 teacher_guidance_scale=teacher_guidance_scale,
                 teacher_norm_reference=teacher_norm_reference,
+                anchor_strength=anchor_strength,
             )
             value = float(loss.detach().cpu().item())
             losses.append(value)
@@ -890,6 +1030,9 @@ def evaluate_records(
 
 
 def train_lora_from_records(model, records: list[AnimaPromptConds], request: TrainRequest, progress=None) -> tuple[dict[str, torch.Tensor], dict]:
+    validate_anchor_strength(request.anchor_strength)
+    for record in records:
+        effective_anchor_weight(record, request.anchor_strength)
     validate_indices(request.prompt_indices, len(records), "prompt_indices")
     validate_indices(request.eval_prompt_indices, len(records), "eval_prompt_indices")
     validate_anima_resolution(request.width, request.height)
@@ -987,7 +1130,15 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
             memory=training_debug.get_memory_summary(sync=active_session.sync if active_session else False),
         )
         precompute_started_at = time.perf_counter()
-        LOGGER.info("Anima slider text adapter precompute started: conditions=%s", len(records) * 4)
+        records = [
+            replace(record,
+                    conds={key: value for key, value in record.conds.items() if key != "anchor"},
+                    texts={key: value for key, value in record.texts.items() if key != "anchor"})
+            if "anchor" in record.conds and effective_anchor_weight(record, request.anchor_strength) == 0
+            else record
+            for record in records
+        ]
+        LOGGER.info("Anima slider text adapter precompute started: conditions=%s", sum(len(record.conds) for record in records))
         with lora_network.lora_enabled(mp.model, False):
             records, text_adapter_summary = anima_forward.precompute_anima_text_adapter_records(mp, records)
         cuda_memory_after_text_precompute = cuda_memory_diagnostics(device)
@@ -1045,6 +1196,7 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                     direction_loss=request.direction_loss,
                     teacher_guidance_scale=request.teacher_guidance_scale,
                     teacher_norm_reference=request.teacher_norm_reference,
+                    anchor_strength=request.anchor_strength,
                 )
                 LOGGER.info(
                     "Anima slider initial eval complete: mean_loss=%.6g, elapsed=%.1fs, cuda_memory=%s",
@@ -1104,6 +1256,7 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                             direction_loss=request.direction_loss,
                             teacher_guidance_scale=request.teacher_guidance_scale,
                             teacher_norm_reference=request.teacher_norm_reference,
+                            anchor_strength=request.anchor_strength,
                         )
                     if not bool(torch.isfinite(loss.detach()).all().item()):
                         raise RuntimeError(
@@ -1122,7 +1275,8 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
 
                     backward_started_at = time.perf_counter()
                     with training_debug.debug_phase("backward", step=step_number):
-                        loss.backward()
+                        if not info.get("backward_performed", False):
+                            loss.backward()
                         if active_session is not None and active_session.enabled:
                             active_session.backward_passed = True
                             none_grads = 0
@@ -1214,6 +1368,7 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                     direction_loss=request.direction_loss,
                     teacher_guidance_scale=request.teacher_guidance_scale,
                     teacher_norm_reference=request.teacher_norm_reference,
+                    anchor_strength=request.anchor_strength,
                 )
                 LOGGER.info(
                     "Anima slider final eval complete: mean_loss=%.6g, elapsed=%.1fs, cuda_memory=%s",
@@ -1278,6 +1433,12 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
             "direction_loss": request.direction_loss,
             "teacher_guidance_scale": request.teacher_guidance_scale,
             "teacher_norm_reference": request.teacher_norm_reference,
+            "anchor_strength": request.anchor_strength,
+            "anchor_weights": {str(record.prompt_index): getattr(record, "anchor_weight", 0.0) for record in records},
+            "effective_anchor_records": sum(effective_anchor_weight(record, request.anchor_strength) > 0 for record in train_records),
+            "anchor_teacher": "same_frozen_base_lora_disabled",
+            "anchor_loss_reduction": "mean_per_direction_added_to_slider_loss",
+            "anchor_loss_weighting": "plain_mse_without_sigma_weighting",
             "image_seq_len": image_seq_len,
             "min_step_index": min_step_index,
             "max_step_index": max_step_index,

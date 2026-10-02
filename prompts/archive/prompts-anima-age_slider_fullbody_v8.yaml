@@ -20,6 +20,7 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0
 
 # 2: training, full body, three-quarter view.
 - target: "clean bright 2D anime illustration, flat color fills, simple cel shading, restrained highlights, matte skin shading, neutral color palette, soft even lighting, evenly lit bright neutral studio, plain pale gray wall, bright floor, dark brown shoulder-length straight hair, simple modest charcoal sleeveless knit top with a plain round neckline, knit top tucked into a plain ankle-length dark skirt with a flat waistband and a straight hem, plain matte black flat slip-on shoes, fully clothed, solo, adult woman, neutral expression, upright posture, relaxed shoulders, arms relaxed at sides, readable face, visible hands, uncropped full body, head-to-toe visible, feet visible, floor visible, centered standing pose, three-quarter view, looking at viewer"
@@ -31,6 +32,7 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0
 
 # 3: training, full body, front view.
 - target: "clean bright 2D anime illustration, flat color fills, simple cel shading, restrained highlights, matte skin shading, neutral color palette, soft even lighting, evenly lit bright neutral studio, plain pale gray wall, bright floor, dark brown shoulder-length straight hair, simple modest navy short-sleeved collared shirt with a plain pointed collar and straight short sleeves, shirt tucked into a plain ankle-length dark skirt with a flat waistband and a straight hem, plain matte black flat slip-on shoes, fully clothed, solo, adult woman, neutral expression, upright posture, relaxed shoulders, arms relaxed at sides, readable face, visible hands, uncropped full body, head-to-toe visible, feet visible, floor visible, centered standing pose, front view, looking at viewer"
@@ -42,6 +44,7 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0
 
 # 4: training, full body, three-quarter view.
 - target: "clean bright 2D anime illustration, flat color fills, simple cel shading, restrained highlights, matte skin shading, neutral color palette, soft even lighting, evenly lit bright neutral studio, plain pale gray wall, bright floor, dark brown shoulder-length straight hair, simple modest black tailored jacket with plain notched lapels, straight jacket sleeves ending at wrists, plain jacket cuffs and a straight jacket hem, plain ankle-length dark skirt with a flat waistband and a straight hem, plain matte black flat slip-on shoes, fully clothed, solo, adult woman, neutral expression, upright posture, relaxed shoulders, arms relaxed at sides, readable face, visible hands, uncropped full body, head-to-toe visible, feet visible, floor visible, centered standing pose, three-quarter view, looking at viewer"
@@ -53,6 +56,7 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0
 
 # 5: training, upper body, front view.
 - target: "clean bright 2D anime illustration, flat color fills, simple cel shading, restrained highlights, matte skin shading, neutral color palette, soft even lighting, evenly lit bright neutral studio, plain pale gray wall, dark brown shoulder-length straight hair, simple modest charcoal cardigan with a plain V-neck opening, straight cardigan sleeves ending at wrists, plain cardigan cuffs and a straight cardigan hem, dark blouse with a plain round neckline, fully clothed, solo, adult woman, neutral expression, upright posture, relaxed shoulders, arms relaxed at sides, upper body, waist-up portrait, face clearly visible, visible hands, centered composition, front view, looking at viewer"
@@ -64,6 +68,7 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0
 
 # 6: training, upper body, three-quarter view.
 - target: "clean bright 2D anime illustration, flat color fills, simple cel shading, restrained highlights, matte skin shading, neutral color palette, soft even lighting, evenly lit bright neutral studio, plain pale gray wall, dark brown shoulder-length straight hair, simple modest dark turtleneck sweater with a plain folded high neck, straight sleeves ending at wrists, plain cuffs and a straight hem, fully clothed, solo, adult woman, neutral expression, upright posture, relaxed shoulders, arms relaxed at sides, upper body, waist-up portrait, face clearly visible, visible hands, centered composition, three-quarter view, looking at viewer"
@@ -75,6 +80,7 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0
 
 # 7: held-out evaluation, full body, front view.
 - target: "clean bright 2D anime illustration, flat color fills, simple cel shading, restrained highlights, matte skin shading, neutral color palette, soft even lighting, evenly lit bright neutral studio, plain pale gray wall, bright floor, dark brown shoulder-length straight hair, simple modest dark long-sleeved ankle-length dress with a plain round neckline, straight sleeves ending at wrists, plain cuffs and a straight ankle-length hem, plain matte black flat slip-on shoes, fully clothed, solo, adult woman, neutral expression, upright posture, relaxed shoulders, arms relaxed at sides, readable face, visible hands, uncropped full body, head-to-toe visible, feet visible, floor visible, centered standing pose, front view, looking at viewer"
@@ -86,6 +92,7 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0
 
 # 8: held-out evaluation, full body, three-quarter view.
 - target: "clean bright 2D anime illustration, flat color fills, simple cel shading, restrained highlights, matte skin shading, neutral color palette, soft even lighting, evenly lit bright neutral studio, plain pale gray wall, bright floor, dark brown shoulder-length straight hair, simple modest dark sweater with a plain round neckline, straight sleeves ending at wrists and plain cuffs, sweater tucked into a plain ankle-length dark skirt with a flat waistband and a straight hem, plain matte black flat slip-on shoes, fully clothed, solo, adult woman, neutral expression, upright posture, relaxed shoulders, arms relaxed at sides, readable face, visible hands, uncropped full body, head-to-toe visible, feet visible, floor visible, centered standing pose, three-quarter view, looking at viewer"
@@ -97,3 +104,4 @@
   width: 1024
   height: 1024
   batch_size: 1
+  anchor_weight: 0.0

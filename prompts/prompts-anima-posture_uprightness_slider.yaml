@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, long hair, simple dark jacket and skirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, long hair, simple dark jacket and skirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, upright posture, straight back, level shoulders, aligned spine"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, long hair, simple dark jacket and skirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, slouched posture, hunched shoulders, curved back, rounded spine"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, short hair, simple dark blouse and pants, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, short hair, simple dark blouse and pants, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, upright posture, straight back, level shoulders, aligned spine"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, short hair, simple dark blouse and pants, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, slouched posture, hunched shoulders, curved back, rounded spine"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark sweater, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark sweater, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, upright posture, straight back, level shoulders, aligned spine"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark sweater, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, slouched posture, hunched shoulders, curved back, rounded spine"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark dress, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark dress, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, upright posture, straight back, level shoulders, aligned spine"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark dress, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, slouched posture, hunched shoulders, curved back, rounded spine"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, short hair, simple dark casual top and skirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, short hair, simple dark casual top and skirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, upright posture, straight back, level shoulders, aligned spine"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, short hair, simple dark casual top and skirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, slouched posture, hunched shoulders, curved back, rounded spine"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark coat over dress, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark coat over dress, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, upright posture, straight back, level shoulders, aligned spine"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark coat over dress, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, slouched posture, hunched shoulders, curved back, rounded spine"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark vest over shirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark vest over shirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, upright posture, straight back, level shoulders, aligned spine"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark vest over shirt, neutral colors, adult body unchanged, same standing pose base, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, neutral expression, face visible, slouched posture, hunched shoulders, curved back, rounded spine"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

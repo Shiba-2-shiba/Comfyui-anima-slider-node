@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, localized cheek blush, visible blush on cheeks, stronger red cheek color on cheeks, blush limited to cheeks, clear blush patches on cheeks"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, no cheek blush, clear pale cheeks, even skin tone, unflushed cheeks, smooth neutral cheek color"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, neutral expression, dark brown hair, short hair, hair tucked behind ears, simple modest dark jacket, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, neutral expression, dark brown hair, short hair, hair tucked behind ears, simple modest dark jacket, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, localized cheek blush, visible blush on cheeks, stronger red cheek color on cheeks, blush limited to cheeks, clear blush patches on cheeks"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, neutral expression, dark brown hair, short hair, hair tucked behind ears, simple modest dark jacket, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, no cheek blush, clear pale cheeks, even skin tone, unflushed cheeks, smooth neutral cheek color"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair away from face, simple modest dark sweater, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair away from face, simple modest dark sweater, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, localized cheek blush, visible blush on cheeks, stronger red cheek color on cheeks, blush limited to cheeks, clear blush patches on cheeks"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair away from face, simple modest dark sweater, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, no cheek blush, clear pale cheeks, even skin tone, unflushed cheeks, smooth neutral cheek color"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan and blouse, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan and blouse, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, localized cheek blush, visible blush on cheeks, stronger red cheek color on cheeks, blush limited to cheeks, clear blush patches on cheeks"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan and blouse, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, no cheek blush, clear pale cheeks, even skin tone, unflushed cheeks, smooth neutral cheek color"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, three-quarter view, neutral expression, dark brown hair, short hair, side-parted hair, simple modest dark top, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, three-quarter view, neutral expression, dark brown hair, short hair, side-parted hair, simple modest dark top, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, localized cheek blush, visible blush on cheeks, stronger red cheek color on cheeks, blush limited to cheeks, clear blush patches on cheeks"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, waist-up portrait, three-quarter view, neutral expression, dark brown hair, short hair, side-parted hair, simple modest dark top, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, no cheek blush, clear pale cheeks, even skin tone, unflushed cheeks, smooth neutral cheek color"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark coat, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark coat, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, localized cheek blush, visible blush on cheeks, stronger red cheek color on cheeks, blush limited to cheeks, clear blush patches on cheeks"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark coat, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, no cheek blush, clear pale cheeks, even skin tone, unflushed cheeks, smooth neutral cheek color"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair tucked behind ears, simple modest dark vest over shirt, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair tucked behind ears, simple modest dark vest over shirt, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, localized cheek blush, visible blush on cheeks, stronger red cheek color on cheeks, blush limited to cheeks, clear blush patches on cheeks"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair tucked behind ears, simple modest dark vest over shirt, neutral colors, overall palette unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, no cheek blush, clear pale cheeks, even skin tone, unflushed cheeks, smooth neutral cheek color"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

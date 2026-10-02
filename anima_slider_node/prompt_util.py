@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
+from numbers import Real
 from pathlib import Path
 import re
 from typing import Any, Literal
@@ -22,6 +24,8 @@ class PromptSettings:
     width: int = 1024
     height: int = 1024
     batch_size: int = 1
+    anchor: str | None = None
+    anchor_weight: float = 0.0
 
 
 def _prompt_from_dict(data: dict[str, Any]) -> PromptSettings:
@@ -31,6 +35,20 @@ def _prompt_from_dict(data: dict[str, Any]) -> PromptSettings:
     action = data.get("action", "enhance")
     if action not in {"erase", "enhance"}:
         raise ValueError(f"Unsupported prompt action: {action!r}")
+    anchor = data.get("anchor")
+    if "anchor" in data and (not isinstance(anchor, str) or not anchor.strip()):
+        raise ValueError("anchor must be a single nonblank string when specified")
+    anchor_weight = data.get("anchor_weight", 0.0)
+    if isinstance(anchor_weight, bool) or not isinstance(anchor_weight, Real):
+        raise ValueError("anchor_weight must be a finite non-negative number")
+    try:
+        anchor_weight = float(anchor_weight)
+    except (ValueError, OverflowError) as exc:
+        raise ValueError("anchor_weight must be a finite non-negative number") from exc
+    if not math.isfinite(anchor_weight) or anchor_weight < 0:
+        raise ValueError("anchor_weight must be a finite non-negative number")
+    if anchor_weight > 0 and anchor is None:
+        raise ValueError("positive anchor_weight requires an anchor prompt")
     return PromptSettings(
         target=target,
         positive=str(data.get("positive", target)),
@@ -41,6 +59,8 @@ def _prompt_from_dict(data: dict[str, Any]) -> PromptSettings:
         width=int(data.get("width", 1024)),
         height=int(data.get("height", 1024)),
         batch_size=int(data.get("batch_size", 1)),
+        anchor=anchor,
+        anchor_weight=anchor_weight,
     )
 
 
@@ -107,7 +127,10 @@ def validate_prompts(prompts: list[PromptSettings], allow_unsafe_age_terms: bool
             errors.append(f"prompt {index}: width/height must be positive")
         if prompt.batch_size <= 0:
             errors.append(f"prompt {index}: batch_size must be positive")
-        joined = " ".join([prompt.target, prompt.positive, prompt.unconditional, prompt.neutral]).lower()
+        texts = [prompt.target, prompt.positive, prompt.unconditional, prompt.neutral]
+        if prompt.anchor is not None:
+            texts.append(prompt.anchor)
+        joined = " ".join(texts).lower()
         matched = sorted(
             term
             for term in unsafe_age_terms

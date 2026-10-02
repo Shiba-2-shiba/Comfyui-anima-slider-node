@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, three-quarter view, dark brown hair, long hair, simple dark cardigan and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, three-quarter view, dark brown hair, long hair, simple dark cardigan and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, narrow waist, cinched waistline, pronounced inward waist curve, slim torso taper"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, three-quarter view, dark brown hair, long hair, simple dark cardigan and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, wide waist, broad waistline, boxy torso, no waist curve, straight torso silhouette"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, front view, dark brown hair, short hair, simple dark long-sleeve top and trousers, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, front view, dark brown hair, short hair, simple dark long-sleeve top and trousers, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, narrow waist, cinched waistline, pronounced inward waist curve, slim torso taper"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, front view, dark brown hair, short hair, simple dark long-sleeve top and trousers, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, wide waist, broad waistline, boxy torso, no waist curve, straight torso silhouette"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, three-quarter view, dark brown hair, medium hair, simple dark coat dress, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, three-quarter view, dark brown hair, medium hair, simple dark coat dress, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, narrow waist, cinched waistline, pronounced inward waist curve, slim torso taper"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, three-quarter view, dark brown hair, medium hair, simple dark coat dress, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, wide waist, broad waistline, boxy torso, no waist curve, straight torso silhouette"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, front view, dark brown hair, long hair, simple dark knit top and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, front view, dark brown hair, long hair, simple dark knit top and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, narrow waist, cinched waistline, pronounced inward waist curve, slim torso taper"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, front view, dark brown hair, long hair, simple dark knit top and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, wide waist, broad waistline, boxy torso, no waist curve, straight torso silhouette"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, three-quarter view, dark brown hair, short hair, simple dark vest over shirt and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, three-quarter view, dark brown hair, short hair, simple dark vest over shirt and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, narrow waist, cinched waistline, pronounced inward waist curve, slim torso taper"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, thigh-up, three-quarter view, dark brown hair, short hair, simple dark vest over shirt and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, wide waist, broad waistline, boxy torso, no waist curve, straight torso silhouette"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, front view, dark brown hair, long hair, simple dark cardigan dress, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, front view, dark brown hair, long hair, simple dark cardigan dress, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, narrow waist, cinched waistline, pronounced inward waist curve, slim torso taper"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, front view, dark brown hair, long hair, simple dark cardigan dress, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, wide waist, broad waistline, boxy torso, no waist curve, straight torso silhouette"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, three-quarter view, dark brown hair, medium hair, simple dark shirt and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, three-quarter view, dark brown hair, medium hair, simple dark shirt and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, narrow waist, cinched waistline, pronounced inward waist curve, slim torso taper"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, full body, three-quarter view, dark brown hair, medium hair, simple dark shirt and skirt, neutral colors, waist visible, base outfit unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, wide waist, broad waistline, boxy torso, no waist curve, straight torso silhouette"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, long hair, same subject, same composition, simple modest cardigan, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, long hair, same subject, same composition, simple modest cardigan, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, pale pastel colors, low saturation palette, soft powdery tones, gentle washed color accents"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, long hair, same subject, same composition, simple modest cardigan, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, vivid saturated colors, high saturation palette, deep bold tones, intense color accents"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, close-up, front view, dark brown hair, short hair, same subject, same composition, simple modest jacket, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, close-up, front view, dark brown hair, short hair, same subject, same composition, simple modest jacket, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, pale pastel colors, low saturation palette, soft powdery tones, gentle washed color accents"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, close-up, front view, dark brown hair, short hair, same subject, same composition, simple modest jacket, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, vivid saturated colors, high saturation palette, deep bold tones, intense color accents"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, same subject, same composition, simple modest sweater, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, same subject, same composition, simple modest sweater, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, pale pastel colors, low saturation palette, soft powdery tones, gentle washed color accents"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, same subject, same composition, simple modest sweater, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, vivid saturated colors, high saturation palette, deep bold tones, intense color accents"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, long hair, same subject, same composition, simple modest dress, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, long hair, same subject, same composition, simple modest dress, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, pale pastel colors, low saturation palette, soft powdery tones, gentle washed color accents"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, long hair, same subject, same composition, simple modest dress, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, vivid saturated colors, high saturation palette, deep bold tones, intense color accents"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, short hair, same subject, same composition, simple modest top, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, short hair, same subject, same composition, simple modest top, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, pale pastel colors, low saturation palette, soft powdery tones, gentle washed color accents"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, short hair, same subject, same composition, simple modest top, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, vivid saturated colors, high saturation palette, deep bold tones, intense color accents"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, long hair, same subject, same composition, simple modest coat, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, long hair, same subject, same composition, simple modest coat, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, pale pastel colors, low saturation palette, soft powdery tones, gentle washed color accents"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, long hair, same subject, same composition, simple modest coat, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, vivid saturated colors, high saturation palette, deep bold tones, intense color accents"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same subject, same composition, simple modest vest over shirt, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same subject, same composition, simple modest vest over shirt, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, pale pastel colors, low saturation palette, soft powdery tones, gentle washed color accents"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same subject, same composition, simple modest vest over shirt, clean bright neutral studio, pale wall, background unchanged, clean lineart, balanced lighting, vivid saturated colors, high saturation palette, deep bold tones, intense color accents"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

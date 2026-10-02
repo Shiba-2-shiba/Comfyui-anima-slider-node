@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, 1girl, solo, adult woman, feminine face, female body, brown hair, long hair, hair away from face, modest clothing, knit top, upper body, three-quarter view, looking at viewer, simple studio background"
   positive: "masterpiece, best quality, score_9, score_8, 1girl, solo, elderly woman, feminine elderly face, aged female face, visible facial wrinkles, soft sagging cheeks, aged neck, Slim build, slightly stooped posture, aged hands, brown hair, long hair, hair away from face, modest clothing, knit top, upper body, three-quarter view, looking at viewer, simple studio background"
   unconditional: "masterpiece, best quality, score_9, score_8, young girl, solo, toddler, chibi, feminine face, childlike face, round soft cheeks, smooth skin, large clear eyes, small build, brown hair, long hair, hair away from face, modest clothing, knit top, upper body, three-quarter view, looking at viewer, simple studio background"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, 1girl, solo, adult woman, feminine face, female body, blonde hair, short hair, hair away from face, modest clothing, collared shirt, waist up, front view, looking at viewer, plain background"
   positive: "masterpiece, best quality, score_9, score_8, 1girl, solo, elderly woman, feminine elderly face, aged female face, visible facial wrinkles, soft sagging cheeks, aged neck, Slim build, slightly stooped posture, aged hands, blonde hair, short hair, hair away from face, modest clothing, collared shirt, waist up, front view, looking at viewer, plain background"
   unconditional: "masterpiece, best quality, score_9, score_8, young girl, solo, toddler, chibi, feminine face, childlike face, round soft cheeks, smooth skin, large clear eyes, small build, blonde hair, short hair, hair away from face, modest clothing, collared shirt, waist up, front view, looking at viewer, plain background"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, 1girl, solo, adult woman, feminine face, female body, silver hair, medium hair, hair away from face, modest clothing, tailored jacket, waist up, three-quarter view, looking at viewer, clean background"
   positive: "masterpiece, best quality, score_9, score_8, 1girl, solo, elderly woman, feminine elderly face, aged female face, visible facial wrinkles, soft sagging cheeks, aged neck, Slim build, slightly stooped posture, aged hands, silver hair, medium hair, hair away from face, modest clothing, tailored jacket, waist up, three-quarter view, looking at viewer, clean background"
   unconditional: "masterpiece, best quality, score_9, score_8, young girl, solo, toddler, chibi, feminine face, childlike face, round soft cheeks, smooth skin, large clear eyes, small build, silver hair, medium hair, hair away from face, modest clothing, tailored jacket, waist up, three-quarter view, looking at viewer, clean background"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, 1girl, solo, adult woman, feminine face, female body, pink hair, long hair, hair away from face, modest clothing, cardigan over shirt, thigh-up, front view, looking at viewer, plain background"
   positive: "masterpiece, best quality, score_9, score_8, 1girl, solo, elderly woman, feminine elderly face, aged female face, visible facial wrinkles, soft sagging cheeks, aged neck, Slim build, slightly stooped posture, aged hands, pink hair, long hair, hair away from face, modest clothing, cardigan over shirt, thigh-up, front view, looking at viewer, plain background"
   unconditional: "masterpiece, best quality, score_9, score_8, young girl, solo, toddler, chibi, feminine face, childlike face, round soft cheeks, smooth skin, large clear eyes, small build, pink hair, long hair, hair away from face, modest clothing, cardigan over shirt, thigh-up, front view, looking at viewer, plain background"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, 1girl, solo, adult woman, feminine face, female body, red hair, short hair, hair away from face, modest clothing, long sleeve ribbed top, thigh-up, three-quarter view, looking at viewer, neutral background"
   positive: "masterpiece, best quality, score_9, score_8, 1girl, solo, elderly woman, feminine elderly face, aged female face, visible facial wrinkles, soft sagging cheeks, aged neck, Slim build, slightly stooped posture, aged hands, red hair, short hair, hair away from face, modest clothing, long sleeve ribbed top, thigh-up, three-quarter view, looking at viewer, neutral background"
   unconditional: "masterpiece, best quality, score_9, score_8, young girl, solo, toddler, chibi, feminine face, childlike face, round soft cheeks, smooth skin, large clear eyes, small build, red hair, short hair, hair away from face, modest clothing, long sleeve ribbed top, thigh-up, three-quarter view, looking at viewer, neutral background"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, 1girl, solo, adult woman, feminine face, female body, black hair, long hair, hair away from face, modest clothing, long dress, full body, front view, looking at viewer, simple studio background"
   positive: "masterpiece, best quality, score_9, score_8, 1girl, solo, elderly woman, feminine elderly face, aged female face, visible facial wrinkles, soft sagging cheeks, aged neck, Slim build, slightly stooped posture, aged hands, black hair, long hair, hair away from face, modest clothing, long dress, full body, front view, looking at viewer, simple studio background"
   unconditional: "masterpiece, best quality, score_9, score_8, young girl, solo, toddler, chibi, feminine face, childlike face, round soft cheeks, smooth skin, large clear eyes, small build, black hair, long hair, hair away from face, modest clothing, long dress, full body, front view, looking at viewer, simple studio background"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, 1girl, solo, adult woman, feminine face, female body, brown hair, medium hair, hair away from face, modest clothing, turtleneck sweater, full body, three-quarter view, looking at viewer, soft studio background"
   positive: "masterpiece, best quality, score_9, score_8, 1girl, solo, elderly woman, feminine elderly face, aged female face, visible facial wrinkles, soft sagging cheeks, aged neck, Slim build, slightly stooped posture, aged hands, brown hair, medium hair, hair away from face, modest clothing, turtleneck sweater, full body, three-quarter view, looking at viewer, soft studio background"
   unconditional: "masterpiece, best quality, score_9, score_8, young girl, solo, toddler, chibi, feminine face, childlike face, round soft cheeks, smooth skin, large clear eyes, small build, brown hair, medium hair, hair away from face, modest clothing, turtleneck sweater, full body, three-quarter view, looking at viewer, soft studio background"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

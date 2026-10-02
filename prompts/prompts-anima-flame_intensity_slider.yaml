@@ -7,6 +7,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult traveler, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing near a campsite, forest clearing background, calm evening
   positive: anime illustration, adult traveler, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing near a campsite, forest clearing background, calm evening, huge roaring flames, towering fire plume, blazing inferno, intense orange firelight, large bright flame mass
   unconditional: anime illustration, adult traveler, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing near a campsite, forest clearing background, calm evening, tiny weak flame, nearly extinguished fire, low small flicker, dim firelight, minimal flame mass
@@ -16,6 +17,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a ceremonial brazier, stone courtyard background, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a ceremonial brazier, stone courtyard background, clear air, huge roaring flames, towering fire plume, blazing inferno, intense orange firelight, large bright flame mass
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a ceremonial brazier, stone courtyard background, clear air, tiny weak flame, nearly extinguished fire, low small flicker, dim firelight, minimal flame mass
@@ -25,6 +27,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult mage, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing in a training arena, fantasy background, clear air
   positive: anime illustration, adult mage, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing in a training arena, fantasy background, clear air, huge roaring flames, towering fire plume, blazing inferno, intense orange firelight, large bright flame mass
   unconditional: anime illustration, adult mage, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing in a training arena, fantasy background, clear air, tiny weak flame, nearly extinguished fire, low small flicker, dim firelight, minimal flame mass
@@ -34,6 +37,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult engineer, solo, fully clothed, nonsexual, full body, front view, standing in an industrial workshop, metal wall background, clear air
   positive: anime illustration, adult engineer, solo, fully clothed, nonsexual, full body, front view, standing in an industrial workshop, metal wall background, clear air, huge roaring flames, towering fire plume, blazing inferno, intense orange firelight, large bright flame mass
   unconditional: anime illustration, adult engineer, solo, fully clothed, nonsexual, full body, front view, standing in an industrial workshop, metal wall background, clear air, tiny weak flame, nearly extinguished fire, low small flicker, dim firelight, minimal flame mass
@@ -43,6 +47,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult knight, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing beside a signal beacon, mountain path background, clear twilight
   positive: anime illustration, adult knight, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing beside a signal beacon, mountain path background, clear twilight, huge roaring flames, towering fire plume, blazing inferno, intense orange firelight, large bright flame mass
   unconditional: anime illustration, adult knight, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing beside a signal beacon, mountain path background, clear twilight, tiny weak flame, nearly extinguished fire, low small flicker, dim firelight, minimal flame mass
@@ -52,6 +57,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a ritual altar, ancient ruins background, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a ritual altar, ancient ruins background, clear air, huge roaring flames, towering fire plume, blazing inferno, intense orange firelight, large bright flame mass
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a ritual altar, ancient ruins background, clear air, tiny weak flame, nearly extinguished fire, low small flicker, dim firelight, minimal flame mass
@@ -61,6 +67,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult ranger, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing near a safe camp pit, open field background, calm night
   positive: anime illustration, adult ranger, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing near a safe camp pit, open field background, calm night, huge roaring flames, towering fire plume, blazing inferno, intense orange firelight, large bright flame mass
   unconditional: anime illustration, adult ranger, solo, fully clothed, nonsexual, full scene view, three-quarter view, standing near a safe camp pit, open field background, calm night, tiny weak flame, nearly extinguished fire, low small flicker, dim firelight, minimal flame mass
@@ -70,3 +77,4 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0

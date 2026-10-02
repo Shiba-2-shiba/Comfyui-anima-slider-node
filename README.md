@@ -177,6 +177,17 @@ node --experimental-vm-modules --test tests/test_lora_name_sync.mjs
 
 ComfyUI画面の描画確認はこのテストに含みません。
 
+## Anchorによる対象外の性別の保護（実験機能）
+
+Krea2と同様に、LoRAを無効にした元モデルの出力を維持するanchor損失を追加できます。女性用aging/deagingには男性、追加した男性用には女性、現在のbreast size v4には男性を保護対象として設定しています。既存の学習文・設定は維持しています。
+
+- `anchor_strength`は全体係数（既定1.0）、YAMLの`anchor_weight`はレコードごとの係数です。積が実際の保護重みになります
+- 上記5ファイルの`anchor_weight`は1.0、その他は明示的に0.0です。既存のカスタムYAMLで省略した場合も0.0になります
+- 以前の条件で比較する場合は`anchor_strength=0.0`にしてください。anchorの追加推論・エンコードは行いません
+- 単方向・正のLoRA強度という推奨は変更していません。幼齢化の着衣の幼児への変化と年齢語の許可設定も維持しています
+
+実GPUでの学習・生成画像による保護効果は未検証です。対象外の性別への影響を完全になくす保証はありません。[設定・損失・検証方法](docs/anchor-preservation.md)と[プロンプト一覧](prompts/README.md)を参照してください。
+
 ## Third-party notice
 
 QPOLA v1.0.4のoptimizer loader、CUDA source、PTXをApache License 2.0に基づいて同梱しています。ライセンスと由来は `anima_slider_node/third_party/qpola/LICENSE` および `NOTICE.md` を参照してください。

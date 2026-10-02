@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, messy hair, tousled hair, loose stray strands, uneven hair texture"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, neat hair, tidy hair, smooth hair, controlled strands"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, close-up, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, close-up, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, messy hair, tousled hair, loose stray strands, uneven hair texture"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, close-up, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, neat hair, tidy hair, smooth hair, controlled strands"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, messy hair, tousled hair, loose stray strands, uneven hair texture"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, neat hair, tidy hair, smooth hair, controlled strands"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark dress, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark dress, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, messy hair, tousled hair, loose stray strands, uneven hair texture"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark dress, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, neat hair, tidy hair, smooth hair, controlled strands"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark top, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark top, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, messy hair, tousled hair, loose stray strands, uneven hair texture"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark top, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, neat hair, tidy hair, smooth hair, controlled strands"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark coat, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark coat, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, messy hair, tousled hair, loose stray strands, uneven hair texture"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark coat, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, neat hair, tidy hair, smooth hair, controlled strands"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark vest over shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark vest over shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, messy hair, tousled hair, loose stray strands, uneven hair texture"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, same hair length, same hairstyle, simple modest dark vest over shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, hair visible, looking at viewer, neat hair, tidy hair, smooth hair, controlled strands"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

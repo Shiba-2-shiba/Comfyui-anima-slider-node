@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, long hair, simple modest cardigan, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, long hair, simple modest cardigan, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, bold outlines, thick lineart, strong contour lines, heavier line weight"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, long hair, simple modest cardigan, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, thin lineart, delicate outlines, fine contour lines, lighter line weight"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, short hair, simple modest jacket, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, short hair, simple modest jacket, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, bold outlines, thick lineart, strong contour lines, heavier line weight"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, front view, dark brown hair, short hair, simple modest jacket, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, thin lineart, delicate outlines, fine contour lines, lighter line weight"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple modest sweater, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple modest sweater, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, bold outlines, thick lineart, strong contour lines, heavier line weight"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple modest sweater, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, thin lineart, delicate outlines, fine contour lines, lighter line weight"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple modest dress, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple modest dress, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, bold outlines, thick lineart, strong contour lines, heavier line weight"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple modest dress, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, thin lineart, delicate outlines, fine contour lines, lighter line weight"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, short hair, simple modest top, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, short hair, simple modest top, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, bold outlines, thick lineart, strong contour lines, heavier line weight"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, short hair, simple modest top, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, thin lineart, delicate outlines, fine contour lines, lighter line weight"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, long hair, simple modest coat, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, long hair, simple modest coat, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, bold outlines, thick lineart, strong contour lines, heavier line weight"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, bust shot, front view, dark brown hair, long hair, simple modest coat, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, thin lineart, delicate outlines, fine contour lines, lighter line weight"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, simple modest vest over shirt, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, simple modest vest over shirt, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, bold outlines, thick lineart, strong contour lines, heavier line weight"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, portrait, three-quarter view, dark brown hair, medium hair, simple modest vest over shirt, neutral colors, same color palette, same detail level, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, face visible, thin lineart, delicate outlines, fine contour lines, lighter line weight"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

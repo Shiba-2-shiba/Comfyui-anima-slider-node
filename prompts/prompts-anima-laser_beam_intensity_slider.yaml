@@ -7,6 +7,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult sci-fi engineer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a harmless energy projector, laboratory background, clear air
   positive: anime illustration, adult sci-fi engineer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a harmless energy projector, laboratory background, clear air, bright laser beam, intense energy beam, strong beam glow, luminous beam core
   unconditional: anime illustration, adult sci-fi engineer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a harmless energy projector, laboratory background, clear air, faint laser beam, weak energy beam, soft beam glow, dim beam core
@@ -16,6 +17,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, standing beside a crystal projector, stone chamber background, clear air
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, standing beside a crystal projector, stone chamber background, clear air, bright laser beam, intense energy beam, strong beam glow, luminous beam core
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, standing beside a crystal projector, stone chamber background, clear air, faint laser beam, weak energy beam, soft beam glow, dim beam core
@@ -25,6 +27,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult pilot, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a signal emitter, hangar background, clear air
   positive: anime illustration, adult pilot, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a signal emitter, hangar background, clear air, bright laser beam, intense energy beam, strong beam glow, luminous beam core
   unconditional: anime illustration, adult pilot, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a signal emitter, hangar background, clear air, faint laser beam, weak energy beam, soft beam glow, dim beam core
@@ -34,6 +37,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult researcher, solo, fully clothed, nonsexual, full body, front view, standing beside a test emitter, clean lab background, clear air
   positive: anime illustration, adult researcher, solo, fully clothed, nonsexual, full body, front view, standing beside a test emitter, clean lab background, clear air, bright laser beam, intense energy beam, strong beam glow, luminous beam core
   unconditional: anime illustration, adult researcher, solo, fully clothed, nonsexual, full body, front view, standing beside a test emitter, clean lab background, clear air, faint laser beam, weak energy beam, soft beam glow, dim beam core
@@ -43,6 +47,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult technician, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a holographic projector, cyberpunk room background, clear air
   positive: anime illustration, adult technician, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a holographic projector, cyberpunk room background, clear air, bright laser beam, intense energy beam, strong beam glow, luminous beam core
   unconditional: anime illustration, adult technician, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a holographic projector, cyberpunk room background, clear air, faint laser beam, weak energy beam, soft beam glow, dim beam core
@@ -52,6 +57,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing beside a magical beam device, fantasy workshop background, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing beside a magical beam device, fantasy workshop background, clear air, bright laser beam, intense energy beam, strong beam glow, luminous beam core
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing beside a magical beam device, fantasy workshop background, clear air, faint laser beam, weak energy beam, soft beam glow, dim beam core
@@ -61,6 +67,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult sci-fi operator, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a signal projector, open test field background, clear air
   positive: anime illustration, adult sci-fi operator, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a signal projector, open test field background, clear air, bright laser beam, intense energy beam, strong beam glow, luminous beam core
   unconditional: anime illustration, adult sci-fi operator, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing beside a signal projector, open test field background, clear air, faint laser beam, weak energy beam, soft beam glow, dim beam core
@@ -70,3 +77,4 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0

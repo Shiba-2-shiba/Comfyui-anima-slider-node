@@ -7,6 +7,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult dancer, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic training pose, simple studio background, clear air
   positive: anime illustration, adult dancer, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic training pose, simple studio background, clear air, strong motion lines, dynamic speed lines, bold movement streaks, energetic action lines
   unconditional: anime illustration, adult dancer, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic training pose, simple studio background, clear air, subtle motion lines, few speed lines, light movement streaks, gentle action lines
@@ -16,6 +17,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, dynamic leap pose, fantasy training field background, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, dynamic leap pose, fantasy training field background, clear air, strong motion lines, dynamic speed lines, bold movement streaks, energetic action lines
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, dynamic leap pose, fantasy training field background, clear air, subtle motion lines, few speed lines, light movement streaks, gentle action lines
@@ -25,6 +27,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult skater, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic glide pose, open plaza background, clear air
   positive: anime illustration, adult skater, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic glide pose, open plaza background, clear air, strong motion lines, dynamic speed lines, bold movement streaks, energetic action lines
   unconditional: anime illustration, adult skater, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic glide pose, open plaza background, clear air, subtle motion lines, few speed lines, light movement streaks, gentle action lines
@@ -34,6 +37,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult martial artist, solo, fully clothed, nonsexual, full body, front view, dynamic practice pose, dojo background, clear air
   positive: anime illustration, adult martial artist, solo, fully clothed, nonsexual, full body, front view, dynamic practice pose, dojo background, clear air, strong motion lines, dynamic speed lines, bold movement streaks, energetic action lines
   unconditional: anime illustration, adult martial artist, solo, fully clothed, nonsexual, full body, front view, dynamic practice pose, dojo background, clear air, subtle motion lines, few speed lines, light movement streaks, gentle action lines
@@ -43,6 +47,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic step pose, forest trail background, clear air
   positive: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic step pose, forest trail background, clear air, strong motion lines, dynamic speed lines, bold movement streaks, energetic action lines
   unconditional: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic step pose, forest trail background, clear air, subtle motion lines, few speed lines, light movement streaks, gentle action lines
@@ -52,6 +57,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult performer, solo, fully clothed, nonsexual, full body, front view, dynamic spin pose, stage background, clear air
   positive: anime illustration, adult performer, solo, fully clothed, nonsexual, full body, front view, dynamic spin pose, stage background, clear air, strong motion lines, dynamic speed lines, bold movement streaks, energetic action lines
   unconditional: anime illustration, adult performer, solo, fully clothed, nonsexual, full body, front view, dynamic spin pose, stage background, clear air, subtle motion lines, few speed lines, light movement streaks, gentle action lines
@@ -61,6 +67,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic training pose, rocky arena background, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic training pose, rocky arena background, clear air, strong motion lines, dynamic speed lines, bold movement streaks, energetic action lines
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, wide shot, three-quarter view, dynamic training pose, rocky arena background, clear air, subtle motion lines, few speed lines, light movement streaks, gentle action lines
@@ -70,3 +77,4 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0

@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, wide open eyes, alert open eyes, raised eyelids, fully open eyelids"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, relaxed half-open eyes, lowered eyelids, narrow relaxed eyes, softened eyelids"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, front view, neutral expression, dark brown hair, short hair, hair tucked behind ears, simple modest dark shirt collar, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, front view, neutral expression, dark brown hair, short hair, hair tucked behind ears, simple modest dark shirt collar, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, wide open eyes, alert open eyes, raised eyelids, fully open eyelids"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, front view, neutral expression, dark brown hair, short hair, hair tucked behind ears, simple modest dark shirt collar, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, relaxed half-open eyes, lowered eyelids, narrow relaxed eyes, softened eyelids"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair away from face, simple modest dark knit collar, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair away from face, simple modest dark knit collar, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, wide open eyes, alert open eyes, raised eyelids, fully open eyelids"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair away from face, simple modest dark knit collar, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, relaxed half-open eyes, lowered eyelids, narrow relaxed eyes, softened eyelids"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, wide open eyes, alert open eyes, raised eyelids, fully open eyelids"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark sweater, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, relaxed half-open eyes, lowered eyelids, narrow relaxed eyes, softened eyelids"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, neutral expression, dark brown hair, short hair, side-parted hair, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, neutral expression, dark brown hair, short hair, side-parted hair, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, wide open eyes, alert open eyes, raised eyelids, fully open eyelids"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, neutral expression, dark brown hair, short hair, side-parted hair, simple modest dark jacket, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face clearly visible, visible shoulders, looking at viewer, relaxed half-open eyes, lowered eyelids, narrow relaxed eyes, softened eyelids"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, wide open eyes, alert open eyes, raised eyelids, fully open eyelids"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, front view, neutral expression, dark brown hair, long hair, hair away from face, simple modest dark cardigan, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, relaxed half-open eyes, lowered eyelids, narrow relaxed eyes, softened eyelids"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair tucked behind ears, simple modest dark shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer"
   positive: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair tucked behind ears, simple modest dark shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, wide open eyes, alert open eyes, raised eyelids, fully open eyelids"
   unconditional: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, portrait, three-quarter view, neutral expression, dark brown hair, medium hair, hair tucked behind ears, simple modest dark shirt, neutral colors, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, readable face, face visible, looking at viewer, relaxed half-open eyes, lowered eyelids, narrow relaxed eyes, softened eyelids"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

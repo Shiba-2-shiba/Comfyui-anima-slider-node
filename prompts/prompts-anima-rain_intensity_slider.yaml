@@ -7,6 +7,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing on a forest path, cloudy sky, clear air
   positive: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing on a forest path, cloudy sky, clear air, heavy rain, dense rainfall, strong rain streaks, wet rainy atmosphere
   unconditional: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing on a forest path, cloudy sky, clear air, light rain, sparse raindrops, soft rain streaks, gentle rainy atmosphere
@@ -16,6 +17,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a stone wall, cloudy sky, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a stone wall, cloudy sky, clear air, heavy rain, dense rainfall, strong rain streaks, wet rainy atmosphere
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing near a stone wall, cloudy sky, clear air, light rain, sparse raindrops, soft rain streaks, gentle rainy atmosphere
@@ -25,6 +27,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in an open field, cloudy sky, clear air
   positive: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in an open field, cloudy sky, clear air, heavy rain, dense rainfall, strong rain streaks, wet rainy atmosphere
   unconditional: anime illustration, adult ranger, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in an open field, cloudy sky, clear air, light rain, sparse raindrops, soft rain streaks, gentle rainy atmosphere
@@ -34,6 +37,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult mage, solo, fully clothed, nonsexual, full body, front view, standing in a quiet courtyard, cloudy sky, clear air
   positive: anime illustration, adult mage, solo, fully clothed, nonsexual, full body, front view, standing in a quiet courtyard, cloudy sky, clear air, heavy rain, dense rainfall, strong rain streaks, wet rainy atmosphere
   unconditional: anime illustration, adult mage, solo, fully clothed, nonsexual, full body, front view, standing in a quiet courtyard, cloudy sky, clear air, light rain, sparse raindrops, soft rain streaks, gentle rainy atmosphere
@@ -43,6 +47,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a harbor, cloudy sky, clear air
   positive: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a harbor, cloudy sky, clear air, heavy rain, dense rainfall, strong rain streaks, wet rainy atmosphere
   unconditional: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a harbor, cloudy sky, clear air, light rain, sparse raindrops, soft rain streaks, gentle rainy atmosphere
@@ -52,6 +57,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing on a mountain path, cloudy sky, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing on a mountain path, cloudy sky, clear air, heavy rain, dense rainfall, strong rain streaks, wet rainy atmosphere
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing on a mountain path, cloudy sky, clear air, light rain, sparse raindrops, soft rain streaks, gentle rainy atmosphere
@@ -61,6 +67,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a station platform, cloudy sky, clear air
   positive: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a station platform, cloudy sky, clear air, heavy rain, dense rainfall, strong rain streaks, wet rainy atmosphere
   unconditional: anime illustration, adult traveler, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a station platform, cloudy sky, clear air, light rain, sparse raindrops, soft rain streaks, gentle rainy atmosphere
@@ -70,3 +77,4 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0

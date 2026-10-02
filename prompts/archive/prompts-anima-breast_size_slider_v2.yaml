@@ -19,6 +19,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 
 # 1: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan over top, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -30,6 +31,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 
 # 2: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, short hair, hair tucked behind ears, opaque modest top, simple dark sweater, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -41,6 +43,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 
 # 3: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, medium hair, hair away from face, opaque modest top, simple dark jacket over shirt, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -52,6 +55,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 
 # 4: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan and blouse, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -63,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 
 # 5: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, short hair, side-parted hair, opaque modest top, simple dark ribbed top, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -74,6 +79,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 
 # 6: held-out evaluation.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -85,6 +91,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 
 # 7: held-out evaluation.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, medium hair, hair tucked behind ears, opaque modest top, simple dark vest over shirt, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -96,3 +103,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, upper body, three-quarter view, brown hair, long hair, simple robe, plain studio background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, upper body, three-quarter view, brown hair, long hair, simple robe, plain studio background, bright magical glow, luminous spell light, intense magic radiance, glowing magical highlights
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, upper body, three-quarter view, brown hair, long hair, simple robe, plain studio background, soft magical glow, dim spell light, gentle magic radiance, subtle magical highlights
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, blonde hair, short hair, simple cloak, simple training room background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, blonde hair, short hair, simple cloak, simple training room background, bright magical glow, luminous spell light, intense magic radiance, glowing magical highlights
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, blonde hair, short hair, simple cloak, simple training room background, soft magical glow, dim spell light, gentle magic radiance, subtle magical highlights
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, three-quarter view, silver hair, medium hair, simple cloak, simple training room background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, three-quarter view, silver hair, medium hair, simple cloak, simple training room background, bright magical glow, luminous spell light, intense magic radiance, glowing magical highlights
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, three-quarter view, silver hair, medium hair, simple cloak, simple training room background, soft magical glow, dim spell light, gentle magic radiance, subtle magical highlights
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, thigh-up, front view, pink hair, long hair, simple tunic, plain background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, thigh-up, front view, pink hair, long hair, simple tunic, plain background, bright magical glow, luminous spell light, intense magic radiance, glowing magical highlights
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, thigh-up, front view, pink hair, long hair, simple tunic, plain background, soft magical glow, dim spell light, gentle magic radiance, subtle magical highlights
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, thigh-up, three-quarter view, red hair, short hair, simple tunic, plain background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, thigh-up, three-quarter view, red hair, short hair, simple tunic, plain background, bright magical glow, luminous spell light, intense magic radiance, glowing magical highlights
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, thigh-up, three-quarter view, red hair, short hair, simple tunic, plain background, soft magical glow, dim spell light, gentle magic radiance, subtle magical highlights
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, black hair with blue streaks, long hair, simple robe, stone chamber background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, black hair with blue streaks, long hair, simple robe, stone chamber background, bright magical glow, luminous spell light, intense magic radiance, glowing magical highlights
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, full body, front view, black hair with blue streaks, long hair, simple robe, stone chamber background, soft magical glow, dim spell light, gentle magic radiance, subtle magical highlights
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, upper body, three-quarter view, brown hair, medium hair, simple robe, stone chamber background
   positive: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, upper body, three-quarter view, brown hair, medium hair, simple robe, stone chamber background, bright magical glow, luminous spell light, intense magic radiance, glowing magical highlights
   unconditional: anime illustration, adult fantasy mage, solo, fully clothed, nonsexual, upper body, three-quarter view, brown hair, medium hair, simple robe, stone chamber background, soft magical glow, dim spell light, gentle magic radiance, subtle magical highlights
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

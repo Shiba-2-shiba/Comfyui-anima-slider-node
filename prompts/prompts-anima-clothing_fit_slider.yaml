@@ -7,6 +7,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, long hair, simple dark cardigan over top, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, long hair, simple dark cardigan over top, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, closely fitted clothing, tailored fit, smooth fabric contour, neat fitted silhouette"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, long hair, simple dark cardigan over top, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, loose clothing fit, relaxed fit, extra fabric folds, boxy loose silhouette"
@@ -16,6 +17,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, front view, dark brown hair, short hair, simple dark jacket and skirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, front view, dark brown hair, short hair, simple dark jacket and skirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, closely fitted clothing, tailored fit, smooth fabric contour, neat fitted silhouette"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, front view, dark brown hair, short hair, simple dark jacket and skirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, loose clothing fit, relaxed fit, extra fabric folds, boxy loose silhouette"
@@ -25,6 +27,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark sweater, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark sweater, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, closely fitted clothing, tailored fit, smooth fabric contour, neat fitted silhouette"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, upper body, three-quarter view, dark brown hair, medium hair, simple dark sweater, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, loose clothing fit, relaxed fit, extra fabric folds, boxy loose silhouette"
@@ -34,6 +37,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple dark long-sleeve top and skirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple dark long-sleeve top and skirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, closely fitted clothing, tailored fit, smooth fabric contour, neat fitted silhouette"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, front view, dark brown hair, long hair, simple dark long-sleeve top and skirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, loose clothing fit, relaxed fit, extra fabric folds, boxy loose silhouette"
@@ -43,6 +47,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, short hair, simple dark casual dress, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, short hair, simple dark casual dress, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, closely fitted clothing, tailored fit, smooth fabric contour, neat fitted silhouette"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, thigh-up, three-quarter view, dark brown hair, short hair, simple dark casual dress, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, loose clothing fit, relaxed fit, extra fabric folds, boxy loose silhouette"
@@ -52,6 +57,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark coat over dress, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark coat over dress, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, closely fitted clothing, tailored fit, smooth fabric contour, neat fitted silhouette"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, full body, front view, dark brown hair, long hair, simple dark coat over dress, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, loose clothing fit, relaxed fit, extra fabric folds, boxy loose silhouette"
@@ -61,6 +67,7 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0
 - target: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, simple dark vest over shirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression"
   positive: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, simple dark vest over shirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, closely fitted clothing, tailored fit, smooth fabric contour, neat fitted silhouette"
   unconditional: "anime illustration, adult woman, solo, fully clothed, nonsexual, waist up, three-quarter view, dark brown hair, medium hair, simple dark vest over shirt, same garment type, neutral colors, body shape unchanged, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, outfit clearly visible, neutral expression, loose clothing fit, relaxed fit, extra fabric folds, boxy loose silhouette"
@@ -70,3 +77,4 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor_weight: 0.0

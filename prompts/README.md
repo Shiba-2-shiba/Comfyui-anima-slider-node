@@ -1,18 +1,22 @@
 # Anima Slider prompt YAML set
 
-Anima Sliderの学習用YAMLです。全身年齢スライダーは、評価したv9/v10を効果名で正規版として採用しています。
+Anima Sliderの学習用YAMLです。全身年齢スライダーは、評価した女性用v9/v10を効果名で正規版として採用しています。同じ条件の男性版と、対象外の性別への影響を抑える実験的なanchorを追加しています。
 
 ## 全身年齢スライダーの正規版
 
 | 効果 | 正規ファイル | 由来 |
 | --- | --- | --- |
-| 老齢化 | [prompts-anima-aging_slider_fullbody.yaml](prompts-anima-aging_slider_fullbody.yaml) | 旧v9 |
-| 幼齢化 | [prompts-anima-deaging_slider_fullbody.yaml](prompts-anima-deaging_slider_fullbody.yaml) | 旧v10 |
+| 女性・老齢化 | [prompts-anima-aging_slider_fullbody.yaml](prompts-anima-aging_slider_fullbody.yaml) | 旧v9、既存パスを維持 |
+| 女性・幼齢化 | [prompts-anima-deaging_slider_fullbody.yaml](prompts-anima-deaging_slider_fullbody.yaml) | 旧v10、既存パスを維持 |
+| 男性・老齢化 | [prompts-anima-aging_slider_fullbody_male.yaml](prompts-anima-aging_slider_fullbody_male.yaml) | 女性版の性別語のみを対応変更、未評価 |
+| 男性・幼齢化 | [prompts-anima-deaging_slider_fullbody_male.yaml](prompts-anima-deaging_slider_fullbody_male.yaml) | 女性版の性別語のみを対応変更、未評価 |
 
 - **老齢化**：成人女性を基準に、顔・首・手の加齢を強めます。v7へ`facial wrinkles`を追加したv9の学習文を維持しています。猫背を目的とせず、直立を指定しています。
 - **幼齢化**：成人女性を基準に、幼い顔、大きな頭、小さい体、短い手足へ変化させます。単なる成人の若返りではなく、幼児寄りの全身比率を意図しています。v8から`flat color fills, simple cel shading`を除いたv10を維持し、2D・控えめなハイライト・マットな肌と衣服仕様を残しています。
 
-今回の正規化は改名と説明更新のみで、v9/v10の学習文・YAML設定は変更していません。**両方とも単方向学習で、プラスのLoRA強度を使います。** 1本をマイナス適用してもう一方の代用にする設計ではありません。
+正規化時のv9/v10の学習文・既存YAML設定は維持しています。anchor追加でも、女性版の`target`・`positive`・`unconditional`・`neutral`とguidance・action・解像度・batch sizeは変更していません。**4本とも単方向学習で、プラスのLoRA強度を使います。** 1本をマイナス適用してもう一方の代用にする設計ではありません。
+
+男性版の老齢化は成人男性から高齢男性、幼齢化は成人男性から着衣の`young boy, toddler`への変化です。女性版の`young girl, toddler`もそのまま維持し、幼児比率を成人の若返りに置き換えていません。比較条件を揃えるため、男性版でも衣服・髪型・照明・背景・構図を変えず、性別語だけを対応させています。男性版は画像評価前です。
 
 各8項目で、0～3は全身学習、4～5は上半身学習、6～7は全身評価用。`target = unconditional = neutral`は成人基準、`positive`だけが目的年齢です。YAMLは学習用で、既存LoRAの重みを更新するものではありません。
 
@@ -36,6 +40,7 @@ Anima Sliderの学習用YAMLです。全身年齢スライダーは、評価し�
 | `skip_initial_eval` / `skip_final_eval` | 両方`False` |
 | `allow_unsafe_age_terms` | 老齢化は`False`で可、**幼齢化は`True`が必要** |
 | `output_lora_prefix` | 例：`loras/anima_aging_slider` / `loras/anima_deaging_slider`。モデル名・実験IDも付記 |
+| `anchor_strength` | **従来の評価条件を再現する場合は`0.0`**。ノード既定値`1.0`では下記のanchorが有効 |
 
 YAMLは`direction_loss`・`eta`・学習率を自動変更しません。上記は評価品の出発点であり、すべてのモデルで最適な設定という意味ではありません。
 
@@ -49,6 +54,23 @@ YAMLは`direction_loss`・`eta`・学習率を自動変更しません。上記�
 | 幼齢化（旧v10） | 保持重視なら+1～+1.5、強い幼齢比率なら+2も候補。+2の太い白縁は旧v8より軽減したが、+2.5で再発。高強度で描画・服・靴の変化が残る |
 
 正規採用は副作用解消の宣言ではありません。頭身変化は幼齢化の目的として残します。学習元モデル名は未記録で、方式・文章・係数などが変わった経過なので、改善のすべてを単方向化だけの因果効果とは断定しません。
+
+## 対象外の性別を保持するanchor（実験的）
+
+`anchor`は1レコードにつき任意の空でない文字列1本、`anchor_weight`はそのレコードの保持損失の係数です。省略時の`anchor_weight`は`0.0`。実効係数は**ノードの`anchor_strength` × YAMLの`anchor_weight`**です。ノードの既定値は`anchor_strength=1.0`なので、下記5本ではanchorが初期状態から有効です。**全anchorを無効にするには`anchor_strength=0.0`**を指定します。旧YAMLなど、anchorがない／weightが0のレコードには追加の保持損失はありません。
+
+| 対象YAML | 保持するanchor | `anchor_weight` |
+| --- | --- | --- |
+| 女性・老齢化／幼齢化（既存名） | 同じ場面・衣服・構図の成人男性 | `1.0` |
+| 男性・老齢化／幼齢化（`_male`） | 同じ場面・衣服・構図の成人女性 | `1.0` |
+| 胸部増大v4 | 同じ場面・着衣条件の成人男性。胸部サイズ目的句は含めない | `1.0` |
+| その他の同梱YAMLと全archive | anchorなし | 明示的に`0.0` |
+
+年齢のanchorは、各レコードに対応する反対側の性別の**成人基準**です。目的年齢の高齢者／幼児をanchorにしていません。男性版の追加後も旧年齢v1～v8と旧胸部初版・v2・v3はarchiveのままで、通常の候補には復帰しません。
+
+anchorでは同じlatentとtimestepに対し、LoRAなしteacherとLoRAありstudentを同じanchor条件で比較して保持損失を加えます。新しい年齢・体型方向を学習させる文ではありません。これはsoft preservationであり、対象外の性別が完全に不変になる保証や推論時の性別切替機能ではありません。`anchor_weight=1.0`も検証済み最適値ではなく実験の初期値です。
+
+まず既存設定の`anchor_strength=0.0`とanchor有効条件を比較し、目的効果と対象外の性別への副作用を、同じ評価文・seed・LoRA強度で確認してください。本READMEの既存評価結果はanchor追加前のものです。男性版とanchor有効条件の学習・画像品質・VRAM・速度は未評価で、従来の推奨値がそのまま最適とは限りません。
 
 ## 旧版と保存済みワークフローの移行
 
@@ -91,7 +113,7 @@ ComfyUIを再起動して一覧を更新し、保存済みワークフローで�
 
 ## 8プロンプト構成のYAML
 
-正規の年齢2種と以下の同梱スライダーは、原則として次の構成です:
+正規の年齢4種と以下の同梱スライダーは、原則として次の構成です:
 - 8 prompts
 - neutral == target
 - action: enhance

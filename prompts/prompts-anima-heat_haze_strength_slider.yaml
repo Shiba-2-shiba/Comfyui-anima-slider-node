@@ -7,6 +7,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult blacksmith, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in a forge workshop, metal tools background, clear air
   positive: anime illustration, adult blacksmith, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in a forge workshop, metal tools background, clear air, strong heat haze, shimmering air distortion, wavering background, visible heat shimmer
   unconditional: anime illustration, adult blacksmith, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in a forge workshop, metal tools background, clear air, subtle heat haze, slight air shimmer, mostly clear air, stable background
@@ -16,6 +17,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing on a sunlit stone plaza, dry city background, clear sky
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing on a sunlit stone plaza, dry city background, clear sky, strong heat haze, shimmering air distortion, wavering background, visible heat shimmer
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, full body, front view, standing on a sunlit stone plaza, dry city background, clear sky, subtle heat haze, slight air shimmer, mostly clear air, stable background
@@ -25,6 +27,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult engineer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a warm engine room, industrial background, clear air
   positive: anime illustration, adult engineer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a warm engine room, industrial background, clear air, strong heat haze, shimmering air distortion, wavering background, visible heat shimmer
   unconditional: anime illustration, adult engineer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a warm engine room, industrial background, clear air, subtle heat haze, slight air shimmer, mostly clear air, stable background
@@ -34,6 +37,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult explorer, solo, fully clothed, nonsexual, full body, front view, standing on a rocky canyon path, bright horizon background, clear air
   positive: anime illustration, adult explorer, solo, fully clothed, nonsexual, full body, front view, standing on a rocky canyon path, bright horizon background, clear air, strong heat haze, shimmering air distortion, wavering background, visible heat shimmer
   unconditional: anime illustration, adult explorer, solo, fully clothed, nonsexual, full body, front view, standing on a rocky canyon path, bright horizon background, clear air, subtle heat haze, slight air shimmer, mostly clear air, stable background
@@ -43,6 +47,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult mage, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in a training field, bright noon background, clear air
   positive: anime illustration, adult mage, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in a training field, bright noon background, clear air, strong heat haze, shimmering air distortion, wavering background, visible heat shimmer
   unconditional: anime illustration, adult mage, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing in a training field, bright noon background, clear air, subtle heat haze, slight air shimmer, mostly clear air, stable background
@@ -52,6 +57,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult pilot, solo, fully clothed, nonsexual, full body, front view, standing on an airfield, sunlit runway background, clear air
   positive: anime illustration, adult pilot, solo, fully clothed, nonsexual, full body, front view, standing on an airfield, sunlit runway background, clear air, strong heat haze, shimmering air distortion, wavering background, visible heat shimmer
   unconditional: anime illustration, adult pilot, solo, fully clothed, nonsexual, full body, front view, standing on an airfield, sunlit runway background, clear air, subtle heat haze, slight air shimmer, mostly clear air, stable background
@@ -61,6 +67,7 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0
 - target: anime illustration, adult adventurer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a dry lakebed, pale sky background, clear air
   positive: anime illustration, adult adventurer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a dry lakebed, pale sky background, clear air, strong heat haze, shimmering air distortion, wavering background, visible heat shimmer
   unconditional: anime illustration, adult adventurer, solo, fully clothed, nonsexual, wide shot, three-quarter view, standing near a dry lakebed, pale sky background, clear air, subtle heat haze, slight air shimmer, mostly clear air, stable background
@@ -70,3 +77,4 @@
   width: 1152
   height: 896
   batch_size: 1
+  anchor_weight: 0.0

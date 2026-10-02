@@ -1,3 +1,6 @@
+# Adult man anchors retain each context without the female bust-size objective.
+# anchor_weight=1.0 is experimental; node anchor_strength=1.0 by default, 0.0 disables.
+# Original working text and numeric settings below are unchanged.
 # v4: moderate-to-larger covered bust; simplified size-only contrast from v2.
 # target/unconditional/neutral, contexts and numeric settings are identical to v2.
 # Only positive destination text changes: four cues -> larger bust volume under clothing.
@@ -20,6 +23,8 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, medium hair, hair away from face, opaque modest top, simple dark knit top, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
 
 # 1: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan over top, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -31,6 +36,8 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan over top, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
 
 # 2: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, short hair, hair tucked behind ears, opaque modest top, simple dark sweater, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -42,6 +49,8 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, short hair, hair tucked behind ears, opaque modest top, simple dark sweater, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
 
 # 3: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, medium hair, hair away from face, opaque modest top, simple dark jacket over shirt, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -53,6 +62,8 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, medium hair, hair away from face, opaque modest top, simple dark jacket over shirt, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
 
 # 4: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan and blouse, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -64,6 +75,8 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan and blouse, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
 
 # 5: training.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, short hair, side-parted hair, opaque modest top, simple dark ribbed top, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -75,6 +88,8 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, short hair, side-parted hair, opaque modest top, simple dark ribbed top, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
 
 # 6: held-out evaluation.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -86,6 +101,8 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, front view, dark brown hair, long hair, hair away from face, opaque modest top, simple dark cardigan, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
 
 # 7: held-out evaluation.
 - target: "masterpiece, best quality, score_9, score_8, safe, 1girl, adult woman, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, medium hair, hair tucked behind ears, opaque modest top, simple dark vest over shirt, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression, moderate bust volume under clothing"
@@ -97,3 +114,5 @@
   width: 896
   height: 1152
   batch_size: 1
+  anchor: "masterpiece, best quality, score_9, score_8, safe, 1boy, adult man, fully clothed, nonsexual, solo, upper body, waist-up portrait, three-quarter view, dark brown hair, medium hair, hair tucked behind ears, opaque modest top, simple dark vest over shirt, neutral colors, covered torso visible, clean bright neutral studio, pale wall, no dark background, same background, background unchanged, pose unchanged, looking at viewer, neutral expression"
+  anchor_weight: 1.0
