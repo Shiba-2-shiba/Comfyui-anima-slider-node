@@ -277,3 +277,23 @@ def test_debug_on_off_non_interference(monkeypatch, caplog):
     torch.testing.assert_close(out_k0, out_k1, rtol=0.0, atol=0.0)
     torch.testing.assert_close(q1.grad, q2.grad, rtol=0.0, atol=0.0)
     torch.testing.assert_close(k1.grad, k2.grad, rtol=0.0, atol=0.0)
+
+
+def test_rope_restore_failure_blocks_success_and_restores_other_aliases(monkeypatch):
+    ck = autograd_fixtures.install_fake_kitchen(monkeypatch)
+    original, unaffected = ck.apply_rope, ck.rms_rope
+
+    class FailOnRestore(types.ModuleType):
+        def __setattr__(self, name, value):
+            if name == "apply_rope" and value is original:
+                raise RuntimeError("cannot restore alias")
+            super().__setattr__(name, value)
+
+    monkeypatch.setattr(ck, "__class__", FailOnRestore)
+    try:
+        with pytest.raises(RuntimeError, match="ANIMA_TRAINING_ROPE_RESTORE_FAILED"):
+            with autograd_compat.differentiable_rope_context():
+                pass
+        assert ck.rms_rope is unaffected
+    finally:
+        types.ModuleType.__setattr__(ck, "apply_rope", original)

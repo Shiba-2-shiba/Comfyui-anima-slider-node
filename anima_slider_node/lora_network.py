@@ -8,6 +8,8 @@ from typing import Mapping, TypeVar
 
 import torch
 
+from .lifecycle import temporary_changes
+
 
 T = TypeVar("T")
 LORA_WEIGHT_DTYPES = {torch.float16, torch.bfloat16, torch.float32}
@@ -178,14 +180,20 @@ def inject_lora_linear_modules(
 ) -> tuple[list[InjectedLora], list[RestoredModule]]:
     injected = []
     restore = []
-    for name in find_lora_linear_targets(model, include_patterns, exclude_patterns):
-        parent, attribute = _get_parent_module(model, name)
-        base = getattr(parent, attribute)
-        module_rank = regex_value_for_module(name, reg_dims, rank)
-        wrapped = LoRALinear(base, rank=module_rank, alpha=alpha, weight_dtype=weight_dtype)
-        setattr(parent, attribute, wrapped)
-        restore.append(RestoredModule(parent=parent, attribute=attribute, base=base))
-        injected.append(InjectedLora(module_name=name, lora_key=lora_key_for_module(name), rank=module_rank, alpha=alpha))
+    with temporary_changes("ANIMA_TRAINING_LORA_RESTORE_FAILED") as rollback:
+        for name in find_lora_linear_targets(model, include_patterns, exclude_patterns):
+            parent, attribute = _get_parent_module(model, name)
+            base = getattr(parent, attribute)
+            module_rank = regex_value_for_module(name, reg_dims, rank)
+            for p in base.parameters():
+                if p.requires_grad:
+                    rollback.add(p.requires_grad_, True)
+            wrapped = LoRALinear(base, rank=module_rank, alpha=alpha, weight_dtype=weight_dtype)
+            rollback.add(setattr, parent, attribute, base)
+            setattr(parent, attribute, wrapped)
+            restore.append(RestoredModule(parent=parent, attribute=attribute, base=base))
+            injected.append(InjectedLora(module_name=name, lora_key=lora_key_for_module(name), rank=module_rank, alpha=alpha))
+        rollback.commit()
     return injected, restore
 
 
@@ -206,8 +214,9 @@ def cast_lora_weight_dtype(model: torch.nn.Module, weight_dtype: str) -> dict[st
 
 
 def restore_linear_modules(restore: list[RestoredModule]) -> None:
-    for item in reversed(restore):
-        setattr(item.parent, item.attribute, item.base)
+    with temporary_changes("ANIMA_TRAINING_LORA_RESTORE_FAILED") as rollback:
+        for item in restore:
+            rollback.add(setattr, item.parent, item.attribute, item.base)
 
 
 def lora_state_dict_from_model(model: torch.nn.Module) -> dict[str, torch.Tensor]:

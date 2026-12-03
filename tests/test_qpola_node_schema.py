@@ -229,6 +229,8 @@ class QpolaNodeSchemaTests(unittest.TestCase):
                     {
                         "trainer_type": "comfyui_flow_slider_qpola",
                         "optimizer": {"type": "qpola", "implementation_version": "1.0.4"},
+                        "attention_training": {"backend": "pytorch_sdpa", "schema_version": 1},
+                        "lora_gradient_validation": {"policy": "all_selected_lora_each_step"},
                         "model_profile": {
                             "anima_variant": "anima_2_9b_40",
                             "anima_block_count": 40,
@@ -246,3 +248,6 @@ class QpolaNodeSchemaTests(unittest.TestCase):
         self.assertEqual(captured["anima_block_count"], "40")
         self.assertEqual(captured["lora_block_layout"], "native")
         self.assertEqual(captured["target_model_signature"], "anima:40")
+        self.assertEqual(captured["training_attention_backend"], "pytorch_sdpa")
+        self.assertEqual(captured["training_attention_compat_version"], "1")
+        self.assertEqual(captured["gradient_validation"], "all_selected_lora_each_step")

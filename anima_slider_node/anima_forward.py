@@ -12,6 +12,7 @@ import torch.nn.functional as F
 
 from . import autograd_compat
 from .conditioning import AnimaCond, AnimaPromptConds
+from .lifecycle import temporary_changes
 from .tensor_util import needs_normal_tensor, normal_detached_cpu_tensor, normal_detached_tensor
 
 
@@ -278,35 +279,30 @@ def differentiable_comfy_kitchen_rope_ops():
 
 @contextmanager
 def safe_text_adapter_ops(module: torch.nn.Module):
-    patched = []
-    counts = {"linear": 0, "embedding": 0, "layer_norm": 0, "rms_norm": 0}
-    for child in module.modules():
-        replacement = None
-        key = None
-        if isinstance(child, torch.nn.Linear):
-            replacement = _safe_linear_forward
-            key = "linear"
-        elif isinstance(child, torch.nn.Embedding):
-            replacement = _safe_embedding_forward
-            key = "embedding"
-        elif isinstance(child, torch.nn.RMSNorm):
-            replacement = _safe_rms_norm_forward
-            key = "rms_norm"
-        elif isinstance(child, torch.nn.LayerNorm):
-            replacement = _safe_layer_norm_forward
-            key = "layer_norm"
+    with temporary_changes("ANIMA_TRAINING_FORWARD_RESTORE_FAILED") as rollback:
+        counts = {"linear": 0, "embedding": 0, "layer_norm": 0, "rms_norm": 0}
+        for child in module.modules():
+            replacement = None
+            key = None
+            if isinstance(child, torch.nn.Linear):
+                replacement = _safe_linear_forward
+                key = "linear"
+            elif isinstance(child, torch.nn.Embedding):
+                replacement = _safe_embedding_forward
+                key = "embedding"
+            elif isinstance(child, torch.nn.RMSNorm):
+                replacement = _safe_rms_norm_forward
+                key = "rms_norm"
+            elif isinstance(child, torch.nn.LayerNorm):
+                replacement = _safe_layer_norm_forward
+                key = "layer_norm"
 
-        if replacement is not None:
-            patched.append((child, child.forward))
-            child.forward = MethodType(replacement, child)
-            counts[key] += 1
+            if replacement is not None:
+                rollback.set_attr(child, "forward", MethodType(replacement, child))
+                counts[key] += 1
 
-    LOGGER.debug("Patched Anima text adapter ops for no-grad precompute: %s", counts)
-    try:
+        LOGGER.debug("Patched Anima text adapter ops for no-grad precompute: %s", counts)
         yield
-    finally:
-        for child, original_forward in reversed(patched):
-            child.forward = original_forward
 
 
 @contextmanager
@@ -315,37 +311,31 @@ def safe_frozen_model_ops(module: torch.nn.Module | None):
         yield
         return
 
-    patched = []
-    counts = {"linear": 0, "embedding": 0, "layer_norm": 0, "rms_norm": 0}
-    for child in module.modules():
-        if _module_has_trainable_parameters(child):
-            continue
+    with temporary_changes("ANIMA_TRAINING_FORWARD_RESTORE_FAILED") as rollback:
+        counts = {"linear": 0, "embedding": 0, "layer_norm": 0, "rms_norm": 0}
+        for child in module.modules():
+            if _module_has_trainable_parameters(child):
+                continue
 
-        replacement = None
-        key = None
-        if isinstance(child, torch.nn.Linear):
-            replacement = _safe_linear_forward
-            key = "linear"
-        elif isinstance(child, torch.nn.Embedding):
-            replacement = _safe_embedding_forward
-            key = "embedding"
-        elif isinstance(child, torch.nn.RMSNorm):
-            replacement = _safe_rms_norm_forward
-            key = "rms_norm"
-        elif isinstance(child, torch.nn.LayerNorm):
-            replacement = _safe_layer_norm_forward
-            key = "layer_norm"
+            replacement = None
+            key = None
+            if isinstance(child, torch.nn.Linear):
+                replacement = _safe_linear_forward
+                key = "linear"
+            elif isinstance(child, torch.nn.Embedding):
+                replacement = _safe_embedding_forward
+                key = "embedding"
+            elif isinstance(child, torch.nn.RMSNorm):
+                replacement = _safe_rms_norm_forward
+                key = "rms_norm"
+            elif isinstance(child, torch.nn.LayerNorm):
+                replacement = _safe_layer_norm_forward
+                key = "layer_norm"
 
-        if replacement is not None:
-            patched.append((child, child.forward))
-            child.forward = MethodType(replacement, child)
-            counts[key] += 1
-
-    try:
+            if replacement is not None:
+                rollback.set_attr(child, "forward", MethodType(replacement, child))
+                counts[key] += 1
         yield counts
-    finally:
-        for child, original_forward in reversed(patched):
-            child.forward = original_forward
 
 
 def maybe_precompute_anima_text_adapter(model_patcher: Any, cond: AnimaCond) -> tuple[AnimaCond, bool]:
@@ -416,6 +406,7 @@ def apply_model_with_condition(
     latent = latent.to(dtype=dtype)
     kwargs = condition_to_model_kwargs(cond, device=latent.device, dtype=dtype)
     diffusion_model = getattr(model, "diffusion_model", None)
+    autograd_compat.reject_attention_override(diffusion_model, kwargs.get("transformer_options"))
     with differentiable_comfy_kitchen_rope_ops() as rope_patch, safe_frozen_model_ops(diffusion_model) as patched_counts:
         try:
             return model.apply_model(latent, sigma.to(latent.device), **kwargs)

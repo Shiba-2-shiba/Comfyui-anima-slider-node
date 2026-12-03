@@ -3,6 +3,10 @@ from __future__ import annotations
 from collections import Counter
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
+import sys
+from threading import Lock
 import logging
 import math
 import time
@@ -13,13 +17,15 @@ import torch
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
-from . import anima_forward, autograd_compat, lora_network, slider_loss, training_debug
+from . import anima_forward, autograd_compat, gradient_validation, lora_network, slider_loss, training_debug
 from .conditioning import AnimaPromptConds
 from .optimizer_factory import build_optimizer
+from .lifecycle import temporary_changes
 from .tensor_util import needs_normal_tensor
 
 
 LOGGER = logging.getLogger(__name__)
+_TRAINING_LOCK = Lock()
 SUPPORTED_ANIMA_VARIANTS = {
     28: "anima_base_28",
     40: "anima_2_9b_40",
@@ -419,7 +425,7 @@ def summarize_injected_lora_ranks(injected) -> list[dict[str, int]]:
     return [{"rank": rank, "module_count": counts[rank]} for rank in sorted(counts)]
 
 
-def materialize_inference_tensors_for_training(module: torch.nn.Module) -> dict[str, int]:
+def materialize_inference_tensors_for_training(module: torch.nn.Module, *, rollback=None) -> dict[str, int]:
     parameter_count = 0
     buffer_count = 0
     element_count = 0
@@ -429,6 +435,8 @@ def materialize_inference_tensors_for_training(module: torch.nn.Module) -> dict[
                 if parameter is None or not needs_normal_tensor(parameter):
                     continue
                 replacement = torch.nn.Parameter(parameter.detach().clone(), requires_grad=parameter.requires_grad)
+                if rollback is not None:
+                    rollback.add(child._parameters.__setitem__, name, parameter)
                 child._parameters[name] = replacement
                 parameter_count += 1
                 element_count += replacement.numel()
@@ -437,6 +445,8 @@ def materialize_inference_tensors_for_training(module: torch.nn.Module) -> dict[
                 if buffer is None or not torch.is_tensor(buffer) or not needs_normal_tensor(buffer):
                     continue
                 replacement = buffer.detach().clone()
+                if rollback is not None:
+                    rollback.add(child._buffers.__setitem__, name, buffer)
                 child._buffers[name] = replacement
                 buffer_count += 1
                 element_count += replacement.numel()
@@ -457,8 +467,25 @@ def _checkpoint_forward_wrapper(original_forward):
         if not torch.is_grad_enabled():
             return original_forward(*args, **kwargs)
 
+        state = tuple(
+            (module, module.enabled, module.multiplier)
+            for module in self.modules()
+            if isinstance(module, lora_network.LoRALinear)
+        )
+        first = True
+
         def run_function(*inner_args):
-            return original_forward(*inner_args, **kwargs)
+            nonlocal first
+            if first:
+                first = False
+                return original_forward(*inner_args, **kwargs)
+            with temporary_changes("ANIMA_TRAINING_CHECKPOINT_REPLAY_RESTORE_FAILED") as rollback:
+                for module, enabled, multiplier in state:
+                    if module.enabled != enabled:
+                        rollback.set_attr(module, "enabled", enabled)
+                    if module.multiplier != multiplier:
+                        rollback.set_attr(module, "multiplier", multiplier)
+                return original_forward(*inner_args, **kwargs)
 
         return checkpoint(run_function, *args, use_reentrant=False, preserve_rng_state=False)
 
@@ -487,23 +514,19 @@ def gradient_checkpoint_diffusion_blocks(model: torch.nn.Module, enabled: bool):
         yield summary
         return
 
-    patched = []
-    for block in blocks:
-        if not module_has_trainable_parameters_recursive(block):
-            continue
-        patched.append((block, block.forward))
-        block.forward = MethodType(_checkpoint_forward_wrapper(block.forward), block)
+    with temporary_changes("ANIMA_TRAINING_CHECKPOINT_RESTORE_FAILED") as rollback:
+        patched = 0
+        for block in blocks:
+            if not module_has_trainable_parameters_recursive(block):
+                continue
+            rollback.set_attr(block, "forward", MethodType(_checkpoint_forward_wrapper(block.forward), block))
+            patched += 1
 
-    summary["patched_blocks"] = len(patched)
-    summary["enabled"] = bool(patched)
-    if not patched:
-        summary["reason"] = "no trainable diffusion blocks found"
-
-    try:
+        summary["patched_blocks"] = patched
+        summary["enabled"] = bool(patched)
+        if not patched:
+            summary["reason"] = "no trainable diffusion blocks found"
         yield summary
-    finally:
-        for block, original_forward in reversed(patched):
-            block.forward = original_forward
 
 
 def autograd_safe_comfy_kitchen_rope(enabled: bool = True):
@@ -516,6 +539,7 @@ def target_trajectory_latent(patcher, noise, sigmas, step_index: int, cond):
     latent = anima_forward.scale_noise_for_sigma(patcher, noise, sigmas[0].reshape(1).to(noise.device))
     with lora_network.lora_enabled(patcher.model, False):
         for index in range(step_index):
+            check_training_interrupt()
             sigma = sigmas[index].reshape(1).repeat(noise.shape[0]).to(noise.device)
             next_sigma = sigmas[index + 1].reshape(1).repeat(noise.shape[0]).to(noise.device)
             denoised = forward_role(patcher, latent, sigma, cond)
@@ -868,6 +892,7 @@ def evaluate_records(
     details = []
     for record in records:
         for step_index in step_indices:
+            check_training_interrupt()
             loss, info = flow_loss_for_record(
                 patcher,
                 record,
@@ -889,7 +914,82 @@ def evaluate_records(
     return {"losses": losses, "mean_loss": sum(losses) / len(losses) if losses else None, "details": details}
 
 
+def check_training_interrupt():
+    # ComfyUI loads model_management before it calls any training node. Tests
+    # and standalone helpers can run without the server.
+    management = sys.modules.get("comfy.model_management")
+    check = getattr(management, "throw_exception_if_processing_interrupted", None)
+    if callable(check):
+        check()
+
+
+def _runtime_versions():
+    try:
+        kitchen = version("comfy-kitchen")
+    except PackageNotFoundError:
+        kitchen = getattr(sys.modules.get("comfy_kitchen"), "__version__", None)
+    management_path = getattr(sys.modules.get("comfy.model_management"), "__file__", None)
+    comfy_root = Path(management_path).resolve().parents[1] if management_path else None
+
+    def revision(path):
+        value = training_debug.get_git_commit(path) if path is not None else None
+        return value if value and len(value) in (7, 40, 64) and all(c in "0123456789abcdef" for c in value) else None
+
+    return {
+        "python_version": sys.version.split()[0],
+        "pytorch_version": str(torch.__version__),
+        "comfy_kitchen_version": kitchen,
+        "comfyui_version": getattr(sys.modules.get("comfyui_version"), "__version__", None),
+        "comfyui_sha": revision(comfy_root),
+        "node_sha": revision(Path(__file__).resolve().parent),
+    }
+
+
+def _restore_trainability(parameter, flag):
+    if parameter.requires_grad != flag:
+        parameter.requires_grad_(flag)
+
+
+@contextmanager
+def _training_model_scope(mp):
+    cleanup_success = False
+    rollback = None
+    linear_restore = []
+
+    def cleanup():
+        nonlocal cleanup_success
+        mp.cleanup()
+        cleanup_success = True
+
+    try:
+        with temporary_changes("ANIMA_TRAINING_MODEL_RESTORE_FAILED") as rollback:
+            with temporary_changes("ANIMA_TRAINING_CLEANUP_FAILED") as cleanup_scope:
+                cleanup_scope.add(cleanup)
+                yield rollback, linear_restore
+    finally:
+        restore_success = bool(rollback and rollback.succeeded)
+        session = training_debug.get_current_session()
+        if session is not None and session.enabled:
+            session.restored = restore_success
+            training_debug.emit_event(
+                "cleanup_end",
+                cleanup_success=cleanup_success,
+                restore_success=restore_success,
+                restored_modules=len(linear_restore) if restore_success else 0,
+            )
+
+
 def train_lora_from_records(model, records: list[AnimaPromptConds], request: TrainRequest, progress=None) -> tuple[dict[str, torch.Tensor], dict]:
+    if not _TRAINING_LOCK.acquire(blocking=False):
+        raise RuntimeError("ANIMA_TRAINING_BUSY: another Anima training job is active")
+    try:
+        check_training_interrupt()
+        return _train_lora_from_records(model, records, request, progress)
+    finally:
+        _TRAINING_LOCK.release()
+
+
+def _train_lora_from_records(model, records, request, progress):
     validate_indices(request.prompt_indices, len(records), "prompt_indices")
     validate_indices(request.eval_prompt_indices, len(records), "eval_prompt_indices")
     validate_anima_resolution(request.width, request.height)
@@ -904,10 +1004,7 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
     eval_step_indices = request.eval_step_indices or [(min_step_index + max_step_index) // 2]
 
     mp = model.clone()
-    restore = []
-    lora_sd: dict[str, torch.Tensor] = {}
-    cleanup_attempted = False
-    try:
+    with _training_model_scope(mp) as (rollback, restore_log):
         device = mp.load_device
         image_seq_len = (request.height // 16) * (request.width // 16)
 
@@ -917,7 +1014,10 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
         comfy.model_management.load_models_gpu([mp], force_full_load=True)
         model_profile = resolve_anima_model_profile(mp)
         LOGGER.info("Anima slider resolved model profile: %s", model_profile)
-        materialization_summary = materialize_inference_tensors_for_training(mp.model)
+        for parameter in mp.model.parameters():
+            if parameter.requires_grad:
+                rollback.add(_restore_trainability, parameter, True)
+        materialization_summary = materialize_inference_tensors_for_training(mp.model, rollback=rollback)
         LOGGER.info("Anima slider training tensor materialization: %s", materialization_summary)
 
         freeze_parameters(mp.model)
@@ -930,6 +1030,8 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
             reg_dims=request.reg_dims,
             weight_dtype=request.lora_weight_dtype,
         )
+        restore_log.extend(restore)
+        rollback.add(lora_network.restore_linear_modules, restore)
         if not injected:
             raise RuntimeError("No LoRA targets matched the configured include/exclude patterns")
 
@@ -969,6 +1071,20 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
             for name, module in mp.model.named_modules()
             if isinstance(module, lora_network.LoRALinear)
         ]
+        if {name for name, _ in all_lora_modules} != {item.module_name for item in injected}:
+            raise RuntimeError("ANIMA_LORA_GRADIENT_TARGET_MISMATCH: selected LoRA modules differ from this job's injection")
+        gradient_targets = gradient_validation.collect_lora_gradient_targets(all_lora_modules, optimizer.param_groups)
+        gradient_report = {
+            "schema_version": 1,
+            "policy": gradient_validation.GRADIENT_POLICY,
+            "expected_modules": len(all_lora_modules),
+            "expected_weight_tensors": len(gradient_targets),
+            "steps_checked": 0,
+            "first_step": None,
+            "last_step": None,
+            "up_weights_after_first_step": None,
+            "up_weights_final": None,
+        }
         sampled_lora_modules = training_debug.select_sampled_lora_modules(all_lora_modules, max_modules=6)
         active_session = training_debug.get_current_session()
         if active_session is not None:
@@ -1015,8 +1131,12 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
         autograd_rope_summary = None
         log_interval = progress_log_interval(request.steps)
 
-        try:
-            mp.pre_run()
+        check_training_interrupt()
+        mp.pre_run()
+        diffusion_model = mp.model.diffusion_model
+        with autograd_compat.training_attention_context(
+            diffusion_model, expected_block_count=model_profile["anima_block_count"],
+        ) as attention_summary:
             training_started_at = time.perf_counter()
             LOGGER.info(
                 "Anima slider training started: steps=%s, train_prompts=%s, eval_prompts=%s, resolution=%sx%s, device=%s",
@@ -1058,10 +1178,12 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
             with (
                 gradient_checkpoint_diffusion_blocks(mp.model, request.gradient_checkpointing) as gradient_checkpointing_summary,
                 autograd_safe_comfy_kitchen_rope(True) as autograd_rope_summary,
+                anima_forward.safe_frozen_model_ops(diffusion_model),
             ):
                 LOGGER.info("Anima slider gradient checkpointing: %s", gradient_checkpointing_summary)
                 LOGGER.info("Anima slider autograd-safe comfy_kitchen RoPE: %s", autograd_rope_summary)
                 for step in range(request.steps):
+                    check_training_interrupt()
                     record = train_records[step % len(train_records)]
                     step_seed = request.seed + step if request.vary_seed else request.seed
                     step_index = choose_training_step_index(
@@ -1123,6 +1245,21 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                     backward_started_at = time.perf_counter()
                     with training_debug.debug_phase("backward", step=step_number):
                         loss.backward()
+                        check_training_interrupt()
+                        detailed_gradients = step_number in (1, request.steps)
+                        gradient_summary = gradient_validation.validate_lora_gradients(
+                            gradient_targets, step=step_number, optimizer_type=request.optimizer_type,
+                            collect_details=detailed_gradients,
+                        )
+                        gradient_report["steps_checked"] += 1
+                        if step_number == 1:
+                            gradient_report["first_step"] = gradient_summary
+                            LOGGER.info(
+                                "Anima slider gradient validation: %d/%d present and finite (%d zero)",
+                                gradient_summary["present"], gradient_summary["expected"], gradient_summary["zero_grad_tensors"],
+                            )
+                        if step_number == request.steps:
+                            gradient_report["last_step"] = gradient_summary
                         if active_session is not None and active_session.enabled:
                             active_session.backward_passed = True
                             none_grads = 0
@@ -1153,7 +1290,14 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                     info.setdefault("phase_timings", {})["backward"] = round(time.perf_counter() - backward_started_at, 3)
                     optimizer_started_at = time.perf_counter()
                     with training_debug.debug_phase("optimizer", step=step_number):
+                        check_training_interrupt()
                         optimizer.step()
+                        if detailed_gradients:
+                            up_summary = gradient_validation.summarize_lora_up_weights(all_lora_modules)
+                            if step_number == 1:
+                                gradient_report["up_weights_after_first_step"] = up_summary
+                            if step_number == request.steps:
+                                gradient_report["up_weights_final"] = up_summary
                         if active_session is not None and active_session.enabled:
                             active_session.optimizer_stepped = True
                             active_session.success_steps = step_number
@@ -1196,6 +1340,7 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                         last_progress_log_at = now
                         last_progress_step = step_number
 
+            check_training_interrupt()
             if request.skip_final_eval:
                 LOGGER.info("Anima slider final eval skipped by request")
             else:
@@ -1221,6 +1366,7 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                     time.perf_counter() - final_eval_started_at,
                     cuda_memory_diagnostics(device),
                 )
+            check_training_interrupt()
             lora_sd = lora_network.lora_state_dict_from_model(mp.model)
             LOGGER.info(
                 "Anima slider training finished: steps=%s, final_loss=%.6g, total_elapsed=%.1fs, cuda_memory=%s",
@@ -1229,9 +1375,6 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
                 time.perf_counter() - training_started_at,
                 cuda_memory_diagnostics(device),
             )
-        finally:
-            cleanup_attempted = True
-            mp.cleanup()
 
         trainer_type = "comfyui_flow_slider_qpola" if request.optimizer_type == "qpola" else "comfyui_flow_slider"
         report = {
@@ -1266,6 +1409,9 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
             "anima_text_adapter_precompute": text_adapter_summary,
             "cuda_memory_after_text_precompute": cuda_memory_after_text_precompute,
             "gradient_checkpointing": gradient_checkpointing_summary,
+            "attention_training": attention_summary,
+            "lora_gradient_validation": gradient_report,
+            "runtime": _runtime_versions(),
             "autograd_safe_comfy_kitchen_rope": autograd_rope_summary,
             "skip_initial_eval": request.skip_initial_eval,
             "skip_final_eval": request.skip_final_eval,
@@ -1296,24 +1442,3 @@ def train_lora_from_records(model, records: list[AnimaPromptConds], request: Tra
             "final_eval": final_eval,
         }
         return lora_sd, report
-    finally:
-        cleanup_success = False
-        restore_success = False
-        try:
-            if not cleanup_attempted:
-                cleanup_attempted = True
-                mp.cleanup()
-            cleanup_success = True
-        finally:
-            if restore:
-                lora_network.restore_linear_modules(restore)
-                restore_success = True
-            active_session = training_debug.get_current_session()
-            if active_session is not None and active_session.enabled:
-                active_session.restored = restore_success
-                training_debug.emit_event(
-                    "cleanup_end",
-                    cleanup_success=cleanup_success,
-                    restore_success=restore_success,
-                    restored_modules=len(restore) if restore else 0,
-                )

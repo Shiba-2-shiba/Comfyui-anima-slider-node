@@ -59,6 +59,11 @@ def _save_lora_and_report(lora_sd: dict, report: dict, output_lora_prefix: str) 
             metadata[key] = str(value)
     if isinstance(optimizer, dict) and optimizer.get("implementation_version"):
         metadata["optimizer_version"] = str(optimizer["implementation_version"])
+    if attention_training := report.get("attention_training"):
+        metadata["training_attention_backend"] = str(attention_training["backend"])
+        metadata["training_attention_compat_version"] = str(attention_training["schema_version"])
+    if gradient_validation := report.get("lora_gradient_validation"):
+        metadata["gradient_validation"] = str(gradient_validation["policy"])
     save_file(lora_sd, lora_path, metadata=metadata)
     Path(report_path).write_text(json.dumps(report, indent=2), encoding="utf-8")
     return lora_path, report_path
@@ -290,6 +295,7 @@ class AnimaSliderTrainLoraNode(io.ComfyNode):
                     lora_sd, report = training.train_lora_from_records(model, records, request, progress=progress)
                 report["prompt_yaml"] = str(prompt_path)
 
+                training.check_training_interrupt()
                 with training_debug.debug_phase("save"):
                     lora_path, report_path = _save_lora_and_report(lora_sd, report, output_lora_prefix)
                     session.saved = True

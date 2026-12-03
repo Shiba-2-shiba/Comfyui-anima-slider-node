@@ -33,9 +33,18 @@ class FakeDiffusion(torch.nn.Module):
         self.diffusion_model.blocks = torch.nn.ModuleList([Block()])
 
 
+class FakeComfyAttention(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.function = None
+        self.method = None
+        self.config = None
+
+
 class RichAttention(torch.nn.Module):
     def __init__(self):
         super().__init__()
+        self.comfy_attention = FakeComfyAttention()
         self.q_proj = torch.nn.Linear(3, 4, bias=False)
         self.k_proj = torch.nn.Linear(3, 4, bias=False)
         self.v_proj = torch.nn.Linear(3, 4, bias=False)
@@ -556,7 +565,7 @@ class TrainingUtilTests(unittest.TestCase):
         def fake_load_models_gpu(_models, force_full_load=False):
             calls.append("load_models_gpu")
 
-        def fake_materialize(_model):
+        def fake_materialize(_model, **_kwargs):
             calls.append("materialize")
             return {}
 
@@ -614,21 +623,79 @@ class TrainingUtilTests(unittest.TestCase):
         self.assertEqual(calls, ["load_models_gpu", "materialize", "freeze", "inject", "cleanup"])
 
     def test_train_lora_report_records_supported_anima_profile(self):
+        self._run_training_report_case("success")
+
+    def test_disconnected_second_step_never_updates_and_restores(self):
+        self._run_training_report_case("missing")
+
+    def test_interrupted_backward_never_updates_and_allows_next_job(self):
+        self._run_training_report_case("interrupt")
+        self._run_training_report_case("success")
+
+    def test_second_training_rejected_while_shared_first_model_is_patched(self):
+        self._run_training_report_case("busy")
+
+    def _run_training_report_case(self, case):
         patcher = make_fake_patcher(40)
+        base_model = patcher.model
+        original_linear = base_model.diffusion_model.blocks[0].self_attn.q_proj
+        attention = base_model.diffusion_model.blocks[0].self_attn.comfy_attention
+        forwards = []
+        evaluations = []
+        optimizer_steps = []
+        restored = []
+        patcher.cleanup = lambda: restored.append("cleanup")
+        backward_finished = False
+
+        class Interrupt(RuntimeError):
+            pass
+
+        def interrupt_check():
+            if case == "interrupt" and backward_finished:
+                raise Interrupt("requested")
 
         class SourceModel:
             def clone(self):
                 return patcher
 
-        class FakeOptimizer:
-            def zero_grad(self, set_to_none=True):
-                del set_to_none
-
+        class TrackingAdamW(torch.optim.AdamW):
             def step(self):
-                return None
+                optimizer_steps.append(True)
+                return super().step()
+
+        def optimizer(groups, **kwargs):
+            return TrackingAdamW(groups, lr=kwargs["lr"]), {"type": "adamw"}
+
+        def fake_loss(model_patcher, *_a, **_kw):
+            nonlocal backward_finished
+            self.assertIs(attention.function, fake_attention.attention_pytorch)
+            if not _kw["train"]:
+                self.assertIs(base_model.diffusion_model.blocks[0].self_attn.q_proj.base, original_linear)
+                evaluations.append(True)
+                return torch.tensor(0.5), {}
+            param = [p for p in model_patcher.model.parameters() if p.requires_grad]
+            forwards.append(True)
+            if case == "busy":
+                with self.assertRaisesRegex(RuntimeError, "ANIMA_TRAINING_BUSY"):
+                    training.train_lora_from_records(SourceModel(), [record], request)
+            if case == "missing" and len(forwards) == 2:
+                param = param[1:]
+            loss = sum(p.sum() for p in param)
+
+            def note_backward(grad):
+                nonlocal backward_finished
+                backward_finished = True
+                return grad
+
+            loss.register_hook(note_backward)
+            return loss, {"phase_timings": {}}
 
         fake_management = ModuleType("comfy.model_management")
         fake_management.load_models_gpu = lambda _models, force_full_load=False: None
+        fake_management.throw_exception_if_processing_interrupted = interrupt_check
+        fake_attention = ModuleType("comfy.ldm.modules.attention")
+        fake_attention.ComfyAttention = FakeComfyAttention
+        fake_attention.attention_pytorch = torch.nn.functional.scaled_dot_product_attention
         fake_comfy = ModuleType("comfy")
         fake_comfy.model_management = fake_management
         include_patterns, exclude_patterns = config.preset_patterns("attn_only")
@@ -636,7 +703,7 @@ class TrainingUtilTests(unittest.TestCase):
         request = training.TrainRequest(
             prompt_indices=[0],
             eval_prompt_indices=[0],
-            steps=1,
+            steps=2 if case == "missing" else 1,
             lr=0.0001,
             rank=2,
             alpha=2.0,
@@ -663,26 +730,46 @@ class TrainingUtilTests(unittest.TestCase):
             reg_dims={},
             reg_lrs={},
             model_residency="dynamic",
-            skip_initial_eval=True,
-            skip_final_eval=True,
+            skip_initial_eval=case != "success",
+            skip_final_eval=case != "success",
         )
 
         with (
-            mock.patch.dict(sys.modules, {"comfy": fake_comfy, "comfy.model_management": fake_management}),
+            mock.patch.dict(sys.modules, {"comfy": fake_comfy, "comfy.model_management": fake_management, fake_attention.__name__: fake_attention}),
             mock.patch.object(training, "materialize_inference_tensors_for_training", return_value={}),
             mock.patch.object(training, "promote_model_residency", return_value={"mode": "dynamic", "attempted": False}),
             mock.patch.object(training, "parameter_placement_diagnostics", return_value={"parameters": 0}),
             mock.patch.object(training, "lora_parameter_placement_diagnostics", return_value={"parameters": 0}),
             mock.patch.object(training, "cuda_memory_diagnostics", return_value={"device": "cpu"}),
-            mock.patch.object(training, "build_optimizer", return_value=(FakeOptimizer(), {"type": "adamw"})),
+            mock.patch.object(training, "build_optimizer", side_effect=optimizer),
             mock.patch.object(training.anima_forward, "precompute_anima_text_adapter_records", return_value=([record], {"conditions": 4})),
             mock.patch.object(training.anima_forward, "sigmas_for_steps", return_value=torch.tensor([1.0, 0.5, 0.0])),
             mock.patch.object(training.anima_forward, "validate_training_step_index", return_value=None),
             mock.patch.object(training.anima_forward, "latent_shape_for_resolution", return_value=(1, 16, 1, 1)),
-            mock.patch.object(training, "flow_loss_for_record", return_value=(torch.tensor(1.0, requires_grad=True), {"phase_timings": {}})),
+            mock.patch.object(training, "flow_loss_for_record", side_effect=fake_loss),
             mock.patch.object(training, "autograd_safe_comfy_kitchen_rope", return_value=training.nullcontext({"patched": False})),
         ):
-            lora_sd, report = training.train_lora_from_records(SourceModel(), [record], request)
+            if case == "missing":
+                with self.assertRaisesRegex(RuntimeError, "ANIMA_LORA_GRADIENT_MISSING.*step=2"):
+                    training.train_lora_from_records(SourceModel(), [record], request)
+            elif case == "interrupt":
+                with self.assertRaisesRegex(Interrupt, "requested"):
+                    training.train_lora_from_records(SourceModel(), [record], request)
+            else:
+                lora_sd, report = training.train_lora_from_records(SourceModel(), [record], request)
+
+        self.assertIs(base_model.diffusion_model.blocks[0].self_attn.q_proj, original_linear)
+        self.assertTrue(original_linear.weight.requires_grad)
+        self.assertIsNone(attention.function)
+        self.assertIsNone(attention.method)
+        self.assertEqual(restored, ["cleanup"])
+        self.assertEqual(len(optimizer_steps), 0 if case == "interrupt" else 1)
+        if case in {"missing", "interrupt"}:
+            return
+        self.assertEqual(len(evaluations), 2 if case == "success" else 0)
+        self.assertTrue(report["attention_training"]["restored"])
+        self.assertEqual(report["lora_gradient_validation"]["steps_checked"], 1)
+        self.assertEqual(report["lora_gradient_validation"]["expected_weight_tensors"], 640)
 
         self.assertTrue(lora_sd)
         self.assertEqual(report["model_profile"]["anima_variant"], "anima_2_9b_40")

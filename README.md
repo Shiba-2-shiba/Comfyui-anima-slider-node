@@ -86,6 +86,14 @@ QPOLAを初期化または実行できない場合、ノードはエラーで停
 
 実装契約とA/B評価条件は [QPOLA_NODE_SPEC.md](QPOLA_NODE_SPEC.md) を参照してください。
 
+## CK起動環境で学習する場合
+
+`--use-ck-attention` は外さなくてもかまいません。AdamW・QPOLAとも、Animaの学習セッション内（軌道生成、teacher、student、逆伝播、初回・最終評価）のAttentionだけをComfyUIのPyTorch SDPAへ切り替えます。通常生成は学習終了時に復元された元のAttention設定を使用します。CK INT8で逆伝播を行う機能ではなく、学習時の時間・VRAM使用量はSDPAに依存します。学習モデルを共有する別拡張の並列実行は保証しません。
+
+選んだLoRAの勾配が一部でも欠ける、またはNaN/Infを含む場合、当該stepの更新も成功成果物の保存も行いません。初回のdown勾配や学習率0などで値がゼロになることは、欠損とは区別します。レポートの `attention_training` と `lora_gradient_validation` で切り替え・復元、検査step数、グループ別のup更新を確認できます。中断ボタンは次の学習・評価境界で確認し、実行中のGPUカーネルを強制停止するものではありません。
+
+この修正で既存のLoRAが変化することはありません。CK起動下で問題が出たLoRAは、同じベースから新規に学習し直して比較してください。[検証手順と結果](docs/validation/anima-ck-training-validation.md)を参照できます。
+
 ## 16GB VRAM向けの確認手順
 
 16GB VRAMで高解像度学習を狙う場合は、`network_preset=attn_mlp` を維持し、`model_residency=prefer_cuda` と `gradient_checkpointing=True` を基本設定にしてください。`dynamic` はCUDA常駐が失敗する場合の最後の手段です。

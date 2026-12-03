@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections import Counter
+from contextvars import ContextVar
 import logging
 import sys
 from contextlib import contextmanager
@@ -8,6 +10,7 @@ from typing import Any, Callable
 import torch
 
 from . import training_debug
+from .lifecycle import temporary_changes
 
 LOGGER = logging.getLogger(__name__)
 
@@ -101,10 +104,11 @@ def differentiable_rope_context(enabled: bool = True):
         original = getattr(target, name)
         if original is replacement or is_already_patched(original, eager_fn):
             return
-        setattr(target, name, replacement)
         patched.append((target, name, original))
+        setattr(target, name, replacement)
         summary["patched_ops"].append(label)
 
+    primary = None
     try:
         # 1. Patch public comfy_kitchen module
         for name, replacement in debug_wrapped.items():
@@ -156,17 +160,99 @@ def differentiable_rope_context(enabled: bool = True):
         )
 
         yield summary
+    except BaseException as exc:
+        primary = exc
+        raise
     finally:
         restore_errors = []
         for target, name, original in reversed(patched):
             try:
                 setattr(target, name, original)
-            except Exception as exc:
+            except BaseException as exc:
                 restore_errors.append((name, str(exc)))
-        restored = (len(restore_errors) == 0) and all(getattr(t, n) is o for t, n, o in patched)
+        restored = (len(restore_errors) == 0) and all(getattr(t, n, None) is o for t, n, o in patched)
         training_debug.emit_event(
             "compat_exit",
             restored=restored,
             restored_count=len(patched),
             errors=restore_errors if restore_errors else None,
         )
+        if not restored:
+            message = f"ANIMA_TRAINING_ROPE_RESTORE_FAILED: {restore_errors or 'original alias not restored'}"
+            LOGGER.error(message)
+            if primary is None:
+                raise RuntimeError(message)
+
+
+_TRAINING_ATTENTION_MODEL = ContextVar("anima_training_attention_model", default=None)
+_ATTENTION_UNSUPPORTED = "ANIMA_TRAINING_ATTENTION_UNSUPPORTED"
+
+
+def reject_attention_override(diffusion_model, transformer_options):
+    if (
+        diffusion_model is not None
+        and _TRAINING_ATTENTION_MODEL.get() is diffusion_model
+        and transformer_options is not None
+        and "optimized_attention_override" in transformer_options
+    ):
+        raise RuntimeError(
+            "ANIMA_TRAINING_ATTENTION_OVERRIDE_UNSUPPORTED: an attention override in the actual "
+            "Anima forward options takes precedence over training SDPA"
+        )
+
+
+@contextmanager
+def training_attention_context(diffusion_model: torch.nn.Module, *, expected_block_count: int):
+    """Choose the native ComfyUI SDPA wrapper for only this model and session."""
+    try:
+        from comfy.ldm.modules.attention import ComfyAttention, attention_pytorch
+    except (ImportError, AttributeError) as exc:
+        raise RuntimeError(f"{_ATTENTION_UNSUPPORTED}: ComfyUI attention API unavailable") from exc
+    if not isinstance(ComfyAttention, type) or not callable(attention_pytorch):
+        raise RuntimeError(f"{_ATTENTION_UNSUPPORTED}: invalid ComfyUI attention API")
+    blocks = getattr(diffusion_model, "blocks", None)
+    if expected_block_count <= 0 or blocks is None or len(blocks) != expected_block_count:
+        raise RuntimeError(f"{_ATTENTION_UNSUPPORTED}: expected {expected_block_count} diffusion blocks")
+    sites = []
+    for index, block in enumerate(blocks):
+        for name in ("self_attn", "cross_attn"):
+            target = getattr(getattr(block, name, None), "comfy_attention", None)
+            if not isinstance(target, ComfyAttention):
+                raise RuntimeError(f"{_ATTENTION_UNSUPPORTED}: blocks.{index}.{name}.comfy_attention")
+            sites.append(target)
+    targets = list({id(m): m for m in diffusion_model.modules() if isinstance(m, ComfyAttention)}.values())
+    if not set(map(id, sites)).issubset(map(id, targets)) or any(
+        not hasattr(m, "function") for m in targets
+    ):
+        raise RuntimeError(f"{_ATTENTION_UNSUPPORTED}: incomplete attention coverage")
+
+    original_methods = Counter(str(getattr(m, "method", None) or "default") for m in targets)
+    summary = {
+        "schema_version": 1,
+        "policy": "force_pytorch_sdpa",
+        "backend": "pytorch_sdpa",
+        "core_expected_sites": expected_block_count * 2,
+        "core_covered_sites": len(sites),
+        "patched_modules": len(targets),
+        "changed_modules": sum(
+            m.function is not attention_pytorch or getattr(m, "method", None) != "pytorch"
+            for m in targets
+        ),
+        "original_method_counts": dict(sorted(original_methods.items())),
+        "scope": "training_session",
+        "restored": False,
+    }
+    with temporary_changes("ANIMA_TRAINING_ATTENTION_RESTORE_FAILED") as rollback:
+        for m in targets:
+            if m.function is not attention_pytorch:
+                rollback.set_attr(m, "function", attention_pytorch)
+            if getattr(m, "method", None) != "pytorch":
+                rollback.set_attr(m, "method", "pytorch")
+        if any(m.function is not attention_pytorch or getattr(m, "method", None) != "pytorch" for m in targets):
+            raise RuntimeError(f"{_ATTENTION_UNSUPPORTED}: the SDPA setting was not retained")
+        token = _TRAINING_ATTENTION_MODEL.set(diffusion_model)
+        rollback.add(_TRAINING_ATTENTION_MODEL.reset, token)
+        LOGGER.info("Anima slider training attention: SDPA, %d sites, %d modules", len(sites), len(targets))
+        yield summary
+    summary["restored"] = True
+    LOGGER.info("Anima slider training attention: original settings restored")
